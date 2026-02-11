@@ -1,0 +1,275 @@
+/* You can add global styles to this file, and also import other style files */
+:root {
+	--bs-blue: #428BCA !important;
+	--bs-primary: #428BCA !important;
+}
+
+html,
+body {
+	height: 100%;
+}
+
+.contenedor {
+	margin-top: 6rem;
+}
+
+.contenedor-filtros {
+
+	margin-left: 40px;
+	margin-right: 40px;
+}
+
+.listado-filtros-form {
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	gap: 20px;
+	bottom: 30px;
+}
+
+.filtros {
+	display: flex;
+	justify-content: space-between;
+	gap: 20px;
+	flex-wrap: nowrap;
+	align-items: center;
+}
+
+.scroll-style-sspas {
+	overflow-y: auto;
+}
+
+.table_lps tr.mat-header-row {
+	height: 44px !important;
+}
+
+.table_lps tr.mat-row,
+tr.mat-footer-row {
+	height: 42px !important;
+}
+
+.table_lps_modal tr.mat-header-row,
+.table_lps_admin tr.mat-header-row {
+	height: 42px !important;
+}
+
+.table_lps_modal .mat-header-cell,
+.table_lps_admin .mat-header-cell {
+	font-size: 15px;
+	font-weight: 500;
+}
+
+.table_lps_modal,
+.table_lps_admin,
+.table_lps {
+	width: 100%;
+}
+
+.table_expanded td,
+.table_lps td {
+	font-size: 0.75rem;
+	font-weight: 400;
+	text-align: center;
+	color: #7b7780;
+}
+
+.table_modal_data td,
+.table_lps td {
+	padding: 0.3rem !important;
+}
+
+.table_expanded th,
+.table_lps th {
+	background-color: #eae6f0;
+	color: #484848;
+	text-align: center !important;
+	font-size: 14px;
+	font-weight: 500;
+}
+
+.table_lps tr {
+	cursor: pointer;
+}
+
+.table_lps tr>td .container-status {
+	border: 1.5px solid transparent;
+}
+
+.table-short tr:hover,
+.table_lps tr:hover>td {
+	background-color: #7b7780;
+	color: #ffffff !important;
+}
+
+.table_lps tr:hover>td .container-status {
+	border: 1.5px solid #ffffff;
+	background-color: transparent;
+}
+
+.container-table-paginator-dist {
+	height: calc(100% - 48px);
+	padding-right: 0.4rem;
+	overflow-y: auto;
+	padding: 60px;
+	width: 100%;
+}
+
+.table_lps_modal th:first-child,
+.table_lps_modal td:first-child,
+.table_lps_admin:first-child,
+.table_lps th:first-child,
+.table_lps td:first-child,
+.table_lps th:last-child,
+.table_lps td:last-child {
+	padding: 0 !important;
+}
+
+
+
+.intro-portada {
+	-ms-flex-align: center;
+	align-items: center;
+	background-size: cover;
+	background-repeat: no-repeat;
+	background-position: right top;
+	color: #fff;
+	display: -ms-flexbox;
+	display: flex;
+	height: 100%;
+	position: fixed;
+	width: 45%;
+}
+
+.login-container {
+	height: 100%;
+	margin: 0;
+}
+
+.row {
+	display: -ms-flexbox;
+	display: flex;
+	-ms-flex-wrap: wrap;
+	flex-wrap: wrap;
+	/*margin-right: -15px;*/
+	margin-left: -15px;
+}
+
+div.img-container {
+	display: none;
+	z-index: 2;
+}
+
+div.main-content {
+	margin-top: 30px;
+	z-index: 1;
+}
+
+div.main-content {
+	padding: 0;
+}
+
+.container {
+	width: 100%;
+	padding-right: 15px;
+	padding-left: 15px;
+	margin-right: auto;
+	margin-left: auto;
+}
+
+.intro-portada .container {
+	max-width: 300px;
+	text-align: center;
+}
+
+@media (min-width: 768px) {
+	.intro-portada .container>p {
+		font-size: 18px;
+	}
+}
+
+.intro-portada .container>p {
+	font-size: 20px;
+	font-stretch: normal;
+	font-style: italic;
+	font-weight: 600;
+	line-height: 1.33;
+	margin: 20px 0 60px;
+}
+
+.main-content div {
+	padding: 0;
+}
+
+.formulario-login {
+	margin: 0 auto;
+	padding: 50px 0 30px;
+	text-align: center;
+	width: 95%;
+}
+
+.logo-sedapal {
+	height: 50px;
+	margin-bottom: 30px;
+}
+
+@media (min-width: 770px) {
+	.logo-sedapal {
+		display: none;
+	}
+}
+
+@media (min-width: 576px) {
+	.formulario-login {
+		width: 80%;
+	}
+}
+
+@media (min-width: 768px) {
+	.col-md-5 {
+		-ms-flex: 0 0 41.666667%;
+		flex: 0 0 41.666667%;
+		max-width: 41.666667%;
+	}
+
+	div.img-container {
+		display: block;
+		z-index: 2;
+	}
+}
+
+@media (min-width: 768px) {
+	.col-md-7 {
+		-ms-flex: 0 0 58.333333%;
+		flex: 0 0 58.333333%;
+		max-width: 58.333333%;
+	}
+}
+
+.col-md-7,
+.col-md-5 {
+	position: relative;
+	width: 100%;
+	min-height: 1px;
+	padding-right: 15px;
+	padding-left: 15px;
+}
+
+.cdk-overlay-container {
+	position: fixed;
+	z-index: 1031 !important;
+}
+
+body {
+	overflow-y: auto !important;
+}
+
+.navbar>.container-fluid {
+	display: flex;
+    flex-wrap: inherit;
+    align-items: center;
+    justify-content: normal;
+	
+	/* flex-wrap: inherit; */
+	/* align-items: center; */
+	/* justify-content: space-between;*/
+}

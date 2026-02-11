@@ -1,0 +1,9 @@
+{
+    "mesage": "Autenticacion ok",
+    "id": "1",
+    "name": "Raúl Armas",
+    "lastname": "Sistema",
+    "perfil":"MANTENIMIENTO",
+    "email": "admin@sedapal.com",
+    "password": "12345"
+}

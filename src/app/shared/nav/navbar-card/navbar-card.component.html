@@ -1,0 +1,15 @@
+<div class="card-container" matRipple mat-button [matMenuTriggerFor]="menu">
+	<div id="name-user-card">{{username}}</div>
+ 
+    <mat-icon>more_vert</mat-icon>
+</div>
+<mat-menu #menu="matMenu" id="menu-dropdown">
+	<div id="card-menu-user">
+		<div class="name-short-user-menu">
+			{{char}}
+		</div>
+		<p id="name-user">{{username}}</p>
+ 
+		<button (click)="logout()" id="close-session">Cerrar sesión</button>
+	</div>
+</mat-menu>

@@ -1,0 +1,54 @@
+<app-nav titulo="Seguimiento PAS"></app-nav>
+<div class="contenedor">
+  <div class="contenedor-filtros">
+    <div>
+      <h5 class="modal-title" id="miModalSeguimientoLabel">Listado Documentos</h5>
+    </div>
+  </div>
+
+
+  <div class="container-table-paginator-dist scroll-style-sspas">
+    <table mat-table [dataSource]="notificacionesSource" class="table_lps table_req_dot fadeIn">
+
+      <!--<ng-container matColumnDef="registro">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>N°</th>
+        <td mat-cell *matCellDef="let element"> {{element.registro}} </td>
+      </ng-container>-->
+
+      <ng-container matColumnDef="codArea">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Area</th>
+        <td mat-cell *matCellDef="let element"> {{element.codArea}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="fechaRespuesta">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Fecha</th>
+        <td mat-cell *matCellDef="let element">
+          {{ element.fechaRespuesta | date:'dd/MM/yyyy' }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="comentarios">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Comentario </th>
+        <td mat-cell *matCellDef="let element"> {{element.comentarios}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef> Acción </th>
+        <td mat-cell *matCellDef="let element">
+          <button mat-flat-button class="btn-edit-small mr-2"
+            (click)="descargarPDF(element.nombreArchivo)" matTooltip="Descargar Documento">
+            <mat-icon [inline]="true">cloud_download</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;" [class.selected]="row === selectedRow"
+        (click)="selectRow(row)"></tr>
+    </table>
+
+    <mat-paginator class="mat-elevation-z1" id="paginator_stores" [length]="totalRows" [pageSize]="30"
+      [showFirstLastButtons]="true"></mat-paginator>
+  </div>
+  <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" (click)="cerrarModal()" style="margin-right: 5px;">Cerrar</button>
+</div>

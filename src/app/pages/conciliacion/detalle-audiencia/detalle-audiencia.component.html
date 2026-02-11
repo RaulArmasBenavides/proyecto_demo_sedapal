@@ -1,0 +1,52 @@
+<app-nav titulo="Seguimiento PAS"></app-nav>
+<div class="card">
+  <div class="card-header">
+ 
+
+  </div>
+  <div class="card-body">
+ 
+      <form [formGroup]="notificacionForm"  class="formulario-notificacion"S>
+        <div class="row">
+          <div class="form-group">
+            <label for="numeroNotificacion">N° Invitación</label>
+            <input type="text"  formControlName="numeroNotificacion"   class="form-control">
+          </div>
+          <div class="form-group">
+            <label for="fechaNotificacion">Fecha de Notificación</label>
+            <input type="date"  formControlName="fechaNotificacion" class="form-control">
+          </div>
+          <div class="form-group">
+            <label for="remitente">Remitente</label>
+            <input type="text" formControlName="remitente" class="form-control">
+          </div>
+     
+       
+        </div>
+        <div class="row">
+ 
+          <div class="form-group">
+            <label for="etapa">Nro Etapa Notificación</label>
+            <input type="text" formControlName="etapa" class="form-control">
+          </div>
+
+          <div class="form-group">
+            <label for="fechaAudiencia">Fecha de Audicencia</label>
+            <input type="date" formControlName="fechaAudiencia" class="form-control">
+          </div>
+        </div>
+    
+      </form>
+
+
+  </div>
+  <hr>
+  <div class="d-flex flex-row">
+    <button class="btn btn-primary mb-2" (click)="crearSesion()">Registrar Audicencia</button>
+ 
+   </div>
+</div>
+
+<hr>
+
+ 

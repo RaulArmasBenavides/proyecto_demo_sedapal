@@ -1,0 +1,57 @@
+<div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+  <div class="modal-content">
+    <form [formGroup]="seguimientoForm">
+
+      <div class="modal-header">
+        <h5 class="modal-title" id="miModalSeguimientoLabel">Agregar Seguimiento</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
+          (click)="cerrarModal()"></button>
+      </div>
+      <div class="row" style="margin: auto;">
+        <!--<div class="form-group col-md-3">
+            <label for="registro">ID</label>
+            <input type="text" formControlName="id" class="form-control" id="id" placeholder="id">
+          </div>-->
+        <div class="form-group col-md-3">
+          <label for="registro">Registro</label>
+          <input type="text" formControlName="registro" class="form-control" id="registro" placeholder="Registro" disabled>
+        </div>
+        <div class="form-group col-md-3">
+          <label for="anio">Año</label>
+          <input type="text" formControlName="anio" class="form-control" id="anio" placeholder="Año" disabled>
+        </div>
+        <div class="form-group col-md-2">
+          <button type="click" class="btn btn-primary mt-4" (click)="BuscarSeguimiento()">Buscar</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3">
+          <label for="nroPas" class="form-label">Numero PAS</label>
+          <input type="text" class="form-control" formControlName="nroPas" id="nroPas" disabled [ngClass]="{'is-invalid': formSubmitted && (seguimientoForm.get('nroPas').invalid || !seguimientoForm.get('nroPas').value)}">
+        </div>
+        <div class="mb-3">
+          <label for="fechaRecepcion" class="form-label">Fecha Recepción</label>
+          <input type="date" class="form-control" formControlName="fechaRecepcion" id="fechaRecepcion" disabled [ngClass]="{'is-invalid': formSubmitted && (seguimientoForm.get('fechaRecepcion').invalid || !seguimientoForm.get('fechaRecepcion').value)}">
+        </div>
+        <div class="mb-3">
+          <label for="fechaPas" class="form-label">Fecha PAS</label>
+          <input type="date" class="form-control" formControlName="fechaPas" id="fechaPas" disabled [ngClass]="{'is-invalid': formSubmitted && (seguimientoForm.get('fechaPas').invalid || !seguimientoForm.get('fechaPas').value)}" >
+        </div>
+
+        <div class="mb-3">
+          <label for="codProcedimiento" class="form-label">Codigo Procedimiento</label>
+          <select class="form-select" formControlName="codProcedimiento" id="codProcedimiento" required [ngClass]="{'is-invalid': formSubmitted && (seguimientoForm.get('codProcedimiento').invalid || !seguimientoForm.get('codProcedimiento').value)}">
+            <option value="" disabled selected>-Seleccione-</option>
+            <option *ngFor="let procedimiento of codProcedimiento" [value]="procedimiento.codigo">
+              {{ procedimiento.descripcion }}
+            </option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" (click)="cerrarModal()" style="margin-right: 5px;">Cerrar</button>
+        <button type="button" (click)="onSubmitSeguimiento()" class="btn btn-primary">Registrar</button>
+      </div>
+    </form>
+  </div>
+</div>

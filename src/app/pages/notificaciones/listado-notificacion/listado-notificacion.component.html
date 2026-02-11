@@ -1,0 +1,144 @@
+<app-nav titulo="Seguimiento PAS"></app-nav>
+<div class="contenedor">
+  <div class="contenedor-filtros">
+    <div>
+      <!--*ngIf="usuario.codPerfil == codPefil"-->
+      <button [disabled]="condicionParaHabilitarBoton" class="btn btn-primary mb-2" (click)="crearNotificiacion()"
+        [ngStyle]="{'background-color':'#007bff'}">Nueva Notificación</button>
+    </div>
+    <form class="listado-filtros-form" [formGroup]="notifBusqueda">
+      <div class="filtros">
+        <div class="form-group">
+          <label>Número de Notificación:</label>
+          <input type="text" formControlName="NumeroNotificacion" class="form-control">
+        </div>
+        <div class="form-group">
+          <label>Remitente</label>
+          <input type="text" formControlName="Remitente" class="form-control" (input)="validateInputRemitente($event)">
+
+        </div>
+        <div class="form-group">
+          <label>Fecha Recepción Desde:</label>
+          <input type="date" formControlName="FechaRecepcionDesde" class="form-control">
+
+        </div>
+        <div class="form-group">
+          <label>Fecha Recepción Hasta:</label>
+          <input type="date" formControlName="FechaRecepcionHasta" class="form-control">
+
+        </div>
+        <div class="form-group">
+          <label>Estado:</label>
+          <select formControlName="Estado" class="form-control" required>
+            <option value="" disabled selected>-Seleccione-</option>
+            <option *ngFor="let option of listEstados" [value]="option.codigo">{{ option.descripcion }}</option>
+          </select>
+        </div>
+
+      </div>
+      <div class="form-group" style="margin-block-start: auto;">
+        <button mat-raised-button style="background-color: #0d6efd; color: white;" (click)="filtrarNotificaciones()">
+          <mat-icon>search</mat-icon> Buscar
+        </button>
+      </div>
+
+    </form>
+    <br>
+    <div>
+      <button mat-raised-button color="accent" (click)="limpiarFiltros()" style="margin-right: 5px"
+        [ngStyle]="{'background-color':'#f2b401'}">
+        <mat-icon>clear</mat-icon> Limpiar
+      </button>
+      <button mat-raised-button color="accent" (click)="Exportar()" [ngStyle]="{'background-color':'#28a745'}">
+        <mat-icon>table_view</mat-icon> Exportar
+      </button>
+    </div>
+  </div>
+
+
+  <div class="container-table-paginator-dist scroll-style-sspas">
+    <table mat-table [dataSource]="notificacionesSource" class="table_lps table_req_dot fadeIn">
+
+      <ng-container matColumnDef="registro">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>N°</th>
+        <td mat-cell *matCellDef="let element"> {{element.registro}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="ano">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Año</th>
+        <td mat-cell *matCellDef="let element"> {{element.ano}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="numeroDeNotificacion">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Numero Notificación</th>
+        <td mat-cell *matCellDef="let element"> {{element.numeroDeNotificacion}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="remitente">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Remitente</th>
+        <td mat-cell *matCellDef="let element"> {{element.remitente}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="fechaDeRecepcion">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Fecha de Recepción</th>
+        <td mat-cell *matCellDef="let element">
+          {{ element.fechaDeRecepcion }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="fechaDeNotificacion">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Fecha de Notificación</th>
+        <td mat-cell *matCellDef="let element">
+          <!--{{ element.fechaDeNotificacion | date:'dd/MM/yyyy' }}-->
+          {{ element.fechaDeNotificacion}}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="ccseOrigen">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> CCSS de Origen </th>
+        <td mat-cell *matCellDef="let element"> {{element.ccseOrigen}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="monto">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Importe </th>
+        <td mat-cell *matCellDef="let element"> S/. {{element.monto}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="tipologiaDeInfraccion">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Tipología de Infracción</th>
+        <td mat-cell *matCellDef="let element"> {{element.tipologiaDeInfraccion}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="estado">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Estado</th>
+        <td mat-cell *matCellDef="let element"> {{element.estado}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef> Acción </th>
+        <td mat-cell *matCellDef="let element">
+          <button mat-flat-button class="btn-edit-small mr-2" [ngStyle]="{'background-color':'#007bff'}"
+            (click)="verDetalleSeguimiento(element.registro, element.ano)" matTooltip="Ver Seguimiento">
+            <mat-icon [inline]="true">swap_calls</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="trazabilidad">
+        <th mat-header-cell *matHeaderCellDef> Trazabilidad </th>
+        <td mat-cell *matCellDef="let element">
+          <button mat-flat-button class="btn-edit-small mr-2" [ngStyle]="{'background-color':'#fd7e14'}"
+            (click)="verDetalleTrazabilidad(element.registro,element.ano)" matTooltip="Ver Trazabilidad">
+            <mat-icon [inline]="true">insert_chart_outlined</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;" [class.selected]="row === selectedRow"
+        (click)="selectRow(row)"></tr>
+    </table>
+
+    <mat-paginator class="mat-elevation-z1" id="paginator_stores" [length]="totalRows" [pageSize]="30"
+      [showFirstLastButtons]="true"></mat-paginator>
+  </div>
+</div>

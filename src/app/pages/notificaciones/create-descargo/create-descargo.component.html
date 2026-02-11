@@ -1,0 +1,41 @@
+<div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+  <div class="modal-content">
+    <form [formGroup]="descargoForm" enctype="multipart/form-data">
+
+      <div class="modal-header">
+        <h5 class="modal-title" id="miModalSeguimientoLabel">Registro de Atención - Descargo</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
+          (click)="cerrarModal()"></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3">
+          <label for="codArea" class="form-label">Área que atendió el documento</label>
+          <select class="form-select" formControlName="codArea" id="codArea">
+            <option value="" disabled selected>-Seleccione-</option>
+            <option *ngFor="let procedimiento of codArea" [value]="procedimiento.codigo" required>
+              {{ procedimiento.descripcion }}
+            </option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label for="fechaRespuesta" class="form-label">Fecha  de Respuesta</label>
+          <input type="date" class="form-control" formControlName="fechaRespuesta" id="fechaRespuesta" required>
+        </div>
+        <div class="mb-3">
+          <label for="comentarios" class="form-label">comentarios</label>
+          <textarea class="form-control" formControlName="comentarios" id="comentarios" rows="4" required></textarea>
+        </div>
+
+        <div class="mb-3">
+          <label for="file" class="form-label">Adjuntar Documento</label>
+          <input type="file" class="form-control" formControlName="file" id="file" accept=".pdf" (change)="onFileChange($event)" required>
+        </div>
+        
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" (click)="cerrarModal()" style="margin-right: 5px;">Cerrar</button>
+        <button type="button" (click)="onSubmitDescargo()" class="btn btn-primary">Registrar</button>
+      </div>
+    </form>
+  </div>
+</div>

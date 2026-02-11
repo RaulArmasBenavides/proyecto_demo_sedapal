@@ -1,0 +1,13 @@
+
+
+.modal-dialog{
+
+    margin-top: 30px;
+}
+
+  /* Estilos para resaltar en rojo los campos con clase is-invalid */
+  .is-invalid {
+    border-color: #dc3545; /* Color de borde en rojo */
+    background-color: #f8d7da; /* Color de fondo en rojo claro */
+    color: #721c24; /* Color de texto en rojo oscuro */
+  }

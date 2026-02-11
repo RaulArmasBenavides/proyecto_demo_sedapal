@@ -1,0 +1,84 @@
+<!-- <app-nav titulo="Seguimiento PAS"></app-nav> -->
+<div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h5 class="modal-title" id="miModalSeguimientoLabel">Registrar Etapa - Arbitraje</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
+        (click)="cerrarModal()"></button>
+    </div>
+    <div class="card">
+      <!-- <div class="card-header">
+      <div>
+        <h3>Registrar Etapa - Arbitraje</h3>
+      </div>
+    </div> -->
+      <div class="card-body">
+        <form [formGroup]="etapaForm" class="formulario-etapa">
+          <div class="row">
+            <div class="form-group">
+              <label for="tipoEtapa">Tipo de Etapa</label>
+              <select formControlName="tipoEtapa" class="form-control" required
+                [ngClass]="{'is-invalid': formSubmitted && (etapaForm.get('tipoEtapa').invalid || !etapaForm.get('tipoEtapa').value)}">
+                <option value="" disabled selected>-Seleccione-</option>
+                <option *ngFor="let option of listTipoEtapa" [value]="option.codigo">{{ option.descripcion }}</option>
+              </select>
+            </div>
+          </div>
+          <hr>
+
+          <div class="row">
+            <div class="form-group">
+              <label for="tipoArbitro">Tipo de Arbitro</label>
+              <!-- <input type="text"  formControlName="tipoArbitro"  class="form-control"> -->
+              <select formControlName="tipoArbitro" class="form-control" required
+                [ngClass]="{'is-invalid': formSubmitted && (etapaForm.get('tipoArbitro').invalid || !etapaForm.get('tipoArbitro').value)}">
+                <option value="" disabled selected>-Seleccione-</option>
+                <option *ngFor="let option of listTipoArbitro" [value]="option.codigo">{{ option.descripcion }}</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="SecretariaArbitral">Secretaría arbitral</label>
+              <input type="text" formControlName="secretariaArbitral" class="form-control"
+                [ngClass]="{'is-invalid': formSubmitted && (etapaForm.get('secretariaArbitral').invalid || !etapaForm.get('secretariaArbitral').value)}">
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="form-group">
+              <label for="tribunal">Tribunal</label>
+              <!-- <input type="text"  formControlName="tribunal"  class="form-control"> -->
+              <select formControlName="tribunal" class="form-control" required
+                [ngClass]="{'is-invalid': formSubmitted && (etapaForm.get('tribunal').invalid || !etapaForm.get('tribunal').value)}">
+                <option value="" disabled selected>-Seleccione-</option>
+                <option *ngFor="let option of listTribunal" [value]="option.codigo">{{ option.descripcion }}</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="listaArbitros">Lista de Arbitros</label>
+              <textarea formControlName="listaArbitros" rows="4" cols="20" class="form-control"
+                [ngClass]="{'is-invalid': formSubmitted && (etapaForm.get('listaArbitros').invalid || !etapaForm.get('listaArbitros').value)}"></textarea>
+            </div>
+          </div>
+          <div class="row">
+            <div class="form-group">
+              <label for="file" class="form-label">Adjuntar Documento</label>
+              <input type="file" class="form-control" formControlName="adjunto" id="adjunto" accept=".pdf"
+                (change)="onFileChange($event)">
+            </div>
+            <div *ngIf="data && data.elemento && data.elemento.nombreArchivo" class="col-12 mt-2">
+              <strong>Archivo seleccionado:</strong> {{ data.elemento.nombreArchivo }}
+            </div>
+
+          </div>
+          <hr>
+          <div class="form-group col-sm-12 text-center">
+            <button type="submit" mat-raised-button color="primary" style="margin-right: 5px;" (click)="onSubmit()">
+              <mat-icon>save</mat-icon> Registrar</button>
+            <button type="button" mat-raised-button (click)="cerrarModal()">
+              <mat-icon>close</mat-icon>Cerrar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

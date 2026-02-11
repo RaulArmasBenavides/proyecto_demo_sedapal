@@ -1,0 +1,94 @@
+
+<app-nav titulo="Seguimiento PAS"></app-nav>
+<div class="container-fluid">
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h3>Agregar Notificación</h3>
+      </div>
+    </div>
+    <div class="card-body">
+        <div class="row">
+
+        </div>
+        <form [formGroup]="notificacionForm"  class="formulario-notificacion">
+          <div class="row">
+            <!--<div class="form-group col-md-3">
+              <label for="registro">ID</label>
+              <input type="text" formControlName="id" class="form-control" id="id" placeholder="id">
+            </div>-->
+            <div class="form-group col-md-3">
+              <label for="registro">Registro</label>
+              <input type="text" formControlName="registro" class="form-control" id="registro" placeholder="Registro" (input)="validateInputRegistro($event)" [ngClass]="{'is-invalid': formSubmitted && (notificacionForm.get('registro').invalid || !notificacionForm.get('registro').value)}">
+            </div>
+            <div class="form-group col-md-3">
+              <label for="ano">Año</label>
+              <input type="text" formControlName="ano" class="form-control" id="ano" placeholder="Año" (input)="validateInputAno($event)" [ngClass]="{'is-invalid': formSubmitted && (notificacionForm.get('ano').invalid || !notificacionForm.get('ano').value)}">
+            </div>
+            <div class="form-group col-md-2">
+              <button type="click" class="btn btn-primary mt-4" (click)="BuscarNotificacion()" [ngStyle]="{'background-color':'#007bff'}">Buscar</button>
+            </div>
+          </div>
+          <hr>
+          <div *ngIf="isSearchFailed" class="alert alert-danger">
+            No se encontraron datos.
+          </div>
+          <div class="row">
+            <div class="form-group">
+              <label for="numeroDeNotificacion">Número de Notificación</label>
+              <input type="text"  formControlName="numeroDeNotificacion"   class="form-control" [ngClass]="{'is-invalid': formSubmitted && (notificacionForm.get('numeroDeNotificacion').invalid || !notificacionForm.get('numeroDeNotificacion').value)}" disabled>
+            </div>
+            <div class="form-group">
+              <label for="fechaDeRecepcion">Fecha de Recepción</label>
+              <input type="date"  formControlName="fechaDeRecepcion" class="form-control" [ngClass]="{'is-invalid': formSubmitted && (notificacionForm.get('fechaDeRecepcion').invalid || !notificacionForm.get('fechaDeRecepcion').value)}" disabled>
+            </div>
+            <div class="form-group" >
+              <label for="ccseOrigen">CCSS de Origen</label>
+              <input type="text" formControlName="ccseOrigen" class="form-control" (input)="validateInputCcseOrigen($event)" required [ngClass]="{'is-invalid': formSubmitted && notificacionForm.get('ccseOrigen').invalid}">
+            </div>
+
+            <!--<div class="form-group">
+              <label for="tipologia">Tipología</label>
+              <input type="text" formControlName="tipologia" class="form-control">
+            </div>-->
+
+            <div class="form-group">
+              <label for="tipologiaDeInfraccion">Tipología</label>
+              <select formControlName="tipologiaDeInfraccion" class="form-control" required [ngClass]="{'is-invalid': formSubmitted && notificacionForm.get('tipologiaDeInfraccion').invalid}">
+                <option value="" disabled selected>-Seleccione-</option>
+                <option *ngFor="let option of tipologiaInfraccion" [value]="option">{{ option }}</option>
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <div class="form-group">
+              <label for="remitente">Remitente</label>
+              <input type="text" formControlName="remitente" class="form-control" [ngClass]="{'is-invalid': formSubmitted && (notificacionForm.get('remitente').invalid || !notificacionForm.get('remitente').value)}" disabled>
+            </div>
+            <div class="form-group">
+              <label for="fechaDeNotificacion">Fecha de Notificación</label>
+              <input type="date" formControlName="fechaDeNotificacion" class="form-control">
+            </div>
+            <div class="form-group">
+              <label for="monto">Importe</label>
+              <input
+                type="text"
+                formControlName="monto"
+                class="form-control"
+                required
+                (input)="validateInputMonto($event)"
+                [ngClass]="{'is-invalid': formSubmitted && notificacionForm.get('monto').invalid}"
+              />
+            </div>
+          </div>
+          <hr>
+
+            <div>
+              <button type="button" class="btn btn-primary" (click)="goBack()" style="margin-right: 5px;" [ngStyle]="{'background-color':'#007bff'}">Atrás</button>
+              <button type="button" (click)="onSubmit()" class="btn btn-success" [ngStyle]="{'background-color':'#28a745'}">Confirmar Notificación</button>
+            </div>
+        </form>
+    </div>
+  </div>
+</div>

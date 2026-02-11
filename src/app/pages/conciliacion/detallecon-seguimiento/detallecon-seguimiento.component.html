@@ -1,0 +1,177 @@
+<app-nav titulo="Seguimiento PAS"></app-nav>
+<div class="card">
+  <div class="card-header">
+
+
+  </div>
+  <div class="card-body">
+    <form [formGroup]="conciliacionForm" class="formulario-conciliacion" S>
+      <div class="row">
+        <div class="form-group">
+          <label for="nroConciliacion">Número de Expediente de Conciliación</label>
+          <input type="text" formControlName="nroConciliacion" class="form-control" disabled>
+        </div>
+        <div class="form-group">
+          <label for="fechaIngreso">Fecha de Ingreso de Solicitud</label>
+          <input type="date" formControlName="fechaIngreso" class="form-control" disabled>
+        </div>
+        <div class="form-group">
+          <label for="contratista">Contratista</label>
+          <input type="text" formControlName="contratista" class="form-control" disabled>
+        </div>
+        <div class="form-group">
+          <label for="invitado">Invitado</label>
+          <input type="text" formControlName="invitado" class="form-control" disabled>
+        </div>
+        <div class="form-group">
+          <label for="abogado">Abogado</label>
+          <input type="text" formControlName="abogado" class="form-control" disabled>
+        </div>
+
+      </div>
+      <div class="row">
+        <div class="form-group">
+          <label for="solicitante">Solicitante</label>
+          <input type="text" formControlName="solicitante" class="form-control" disabled>
+        </div>
+        <div class="form-group">
+          <label for="contrato">Contrato</label>
+          <input type="text" formControlName="contrato" class="form-control" disabled>
+        </div>
+        <div class="form-group">
+          <label for="monto">Monto de Cuantía</label>
+          <input type="text" formControlName="monto" class="form-control" disabled>
+        </div>
+        <div class="form-group">
+          <label for="pretension">Pretension</label>
+          <input type="text" formControlName="pretension" class="form-control" disabled>
+        </div>
+        <div class="form-group">
+          <label for="estado">Estado de Conciliación</label>
+          <input type="text" formControlName="estado" class="form-control" disabled>
+        </div>
+        <div class="form-group">
+          <label for="arbitraje">Arbitraje</label>
+          <input type="text" formControlName="arbitraje" class="form-control" disabled>
+        </div>
+      </div>
+
+    </form>
+
+
+  </div>
+  <hr>
+  <div class="d-flex flex-row">
+    <button class="btn btn-primary mb-2" (click)="goBack()" style="margin-right: 5px; margin-left: 10px;"
+      [ngStyle]="{'background-color':'#28a745', 'border': '#28a745'}">Atrás</button>
+
+    <button [disabled]="condicionParaHabilitarBoton" class="btn btn-primary mb-2"
+      (click)="crearAudiencia(registro, anio)" style="margin-right: 5px;">Registrar Audicencia</button>
+
+    <button [disabled]="condicionParaHabilitarBoton" class="btn btn-primary mb-2" (click)="crearActa()"
+      [ngStyle]="{'background-color':'#fd7e14', 'border': '#fd7e14'}">Registrar Acta</button>
+  </div>
+</div>
+
+<hr>
+
+<div class="contenedorAudiencia">
+  <div class="container mt-3">
+    <div>
+      <h2 class="table-title">Audiencias</h2>
+      <div class="container-table-paginator-dist scroll-style-lps" style="overflow-x: auto;">
+        <table mat-table [dataSource]="AudienciaSource" class="table_lps table_req_dot fadeIn">
+          <ng-container matColumnDef="tipoAudiencia">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Tipo</th>
+            <td mat-cell *matCellDef="let element"> {{element.tipoAudiencia}} </td>
+          </ng-container>
+
+          <ng-container matColumnDef="nroInvitacion">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Nro Invitacion</th>
+            <td mat-cell *matCellDef="let element"> {{element.nroInvitacion}} </td>
+          </ng-container>
+          <ng-container matColumnDef="numExpedienteConciliacion">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Nro Expe Conciliación</th>
+            <td mat-cell *matCellDef="let element"> {{element.numExpedienteConciliacion}} </td>
+          </ng-container>
+          <ng-container matColumnDef="fechaNotificacion">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Fecha Notificación</th>
+            <td mat-cell *matCellDef="let element"> {{element.fechaNotificacion}} </td>
+          </ng-container>
+          <ng-container matColumnDef="fechaAudiencia">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Fecha Audiencia</th>
+            <td mat-cell *matCellDef="let element"> {{element.fechaAudiencia}} </td>
+          </ng-container>
+          <ng-container matColumnDef="remitente">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Remitente</th>
+            <td mat-cell *matCellDef="let element"> {{element.remitente}} </td>
+          </ng-container>
+
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef> Acción </th>
+            <td mat-cell *matCellDef="let element">
+              <button mat-flat-button class="btn-edit-small mr-2" [disabled]="condicionParaHabilitarBoton"
+                (click)="editarAudiencia(element)" matTooltip="Editar" [ngStyle]="{'background-color':'#007bff'}">
+                <mat-icon [inline]="true">edit</mat-icon>
+              </button>
+
+              <button mat-flat-button class="btn-edit-small mr-2" (click)="verSesiones(element,$event)"
+                matTooltip="Visualizar Sesiones" [ngStyle]="{'background-color':'#fd7e14', 'border': '#fd7e14'}">
+                <mat-icon [inline]="true">widgets</mat-icon>
+              </button>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;" [class.selected]="row === selectedRow"
+            (click)="selectRow(row)"></tr>
+        </table>
+
+        <mat-paginator class="mat-elevation-z1" id="paginator_stores" [length]="totalRows" [pageSize]="30"
+          [showFirstLastButtons]="true"></mat-paginator>
+      </div>
+      <h2 class="table-title">Acta Final</h2>
+      <div class="container-table-paginator-dist scroll-style-lps" style="overflow-x: auto;">
+        <table mat-table [dataSource]="ActaSource" class="table_lps table_req_dot fadeIn">
+
+          <ng-container matColumnDef="fechaActa">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Fecha Acta</th>
+            <td mat-cell *matCellDef="let element"> {{element.fechaActa}} </td>
+          </ng-container>
+          <ng-container matColumnDef="resultado">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Resultado</th>
+            <td mat-cell *matCellDef="let element"> {{element.resultado}} </td>
+          </ng-container>
+          <ng-container matColumnDef="observaciones">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Observaciones</th>
+            <td mat-cell *matCellDef="let element"> {{element.observaciones}} </td>
+          </ng-container>
+          <ng-container matColumnDef="archivo">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Archivo</th>
+            <td mat-cell *matCellDef="let element" class="truncate-text"> {{element.nombreArchivo}} </td>
+          </ng-container>
+
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef> Acción </th>
+            <td mat-cell *matCellDef="let element">
+              <button mat-flat-button class="btn-edit-small mr-2" [disabled]="condicionParaHabilitarBoton"
+                (click)="editarActa(element)" matTooltip="Editar" [ngStyle]="{'background-color':'#007bff'}">
+                <mat-icon [inline]="true">edit</mat-icon>
+              </button>
+              <button mat-flat-button class="btn-edit-small mr-2" (click)="descargarPDF(element.nombreArchivo)"
+                matTooltip="Descargar Documento" [ngStyle]="{'background-color':'#007bff'}">
+                <mat-icon [inline]="true">cloud_download</mat-icon>
+              </button>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumnsActas"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumnsActas;" [class.selected]="row === selectedRow"
+            (click)="selectRow(row)"></tr>
+        </table>
+
+        <mat-paginator class="mat-elevation-z1" id="paginator_stores" [length]="totalRows" [pageSize]="30"
+          [showFirstLastButtons]="true"></mat-paginator>
+      </div>
+    </div>
+  </div>

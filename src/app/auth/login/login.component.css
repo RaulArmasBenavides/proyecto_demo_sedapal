@@ -1,0 +1,105 @@
+
+.form-signin {
+    max-width: 330px;
+    padding: 1rem;
+}
+
+.form-signin .form-floating:focus-within {
+    z-index: 2;
+}
+.formulario{
+    top: 0;
+}
+ 
+.form-floating{
+    margin-bottom: 10px;
+}
+
+.text-body-secondary{
+    margin-top: 20px !important;
+    margin-bottom: 10px !important;
+}
+
+.ng-valid:not(form).ng-touched{
+    border-left: 5px solid #42a948;
+}
+
+.ng-invalid:not(form).ng-touched{
+    border-left: 5px solid #e83f3c;
+}
+
+
+  #img-portada{
+    background-color: rgba(0, 123, 255, 0.5);  
+    opacity: 0.65; 
+  } 
+  .img-container {
+    flex-grow: 1; /* Allows this div to grow but not as much as the main content */
+  }
+  .main-content {
+    flex-grow: 2; /* This will make the main content grow more and appear as the principal element */
+  }
+
+  .form-control {
+    padding: 0.5rem 0.75rem; /* Reduce padding to decrease size */
+    font-size: 0.8rem; /* Decrease font-size to make it look smaller */
+    width: 95%;
+    height: 38px;
+    border: 1px solid #ced4da; 
+    border-radius: 0.25rem; /* Adjust border-radius if needed */
+  }
+  
+  .form-control:focus {
+    border-color: #80bdff;
+    box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.075), 0 0 8px rgba(128, 189, 255, 0.6);
+  }
+
+  .form-floating label {
+    padding-left: 20px;
+    font-size: 0.7rem; 
+    line-height: 1; 
+    opacity: 1; 
+  }
+  
+  .form-floating label {
+    /*opacity: 0;*/
+    transition: opacity 0.3s;
+  }
+  
+  /* Show the label when the input is not empty */
+  .form-control:not(:placeholder-shown) + label,
+  .form-control:focus + label {
+    opacity: 1;
+  }
+
+  .formulario-login{
+    flex:1;
+   text-align: center;
+   margin-top: 40px;
+  }
+  .form-header {
+    text-align: center;  
+    margin-bottom: 50px;
+}
+  
+.btn {
+    font-size: 0.875rem; 
+    width: 50%; 
+ 
+  }
+
+  .form-floating label {
+    pointer-events: none;
+    transform-origin: top left;
+    transition: transform 0.2s ease-out, color 0.2s ease-out;
+  }
+  
+  .form-floating input:focus~label,
+  .form-floating input:not(:placeholder-shown)~label {
+    transform: translate(0, -1.5rem) scale(0.8);
+    color: #6c757d;
+  }
+
+  .alert-danger {
+    margin-top: 15px;
+  }

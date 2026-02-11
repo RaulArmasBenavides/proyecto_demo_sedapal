@@ -1,0 +1,111 @@
+<app-nav titulo="Seguimiento PAS"></app-nav>
+<div class="container-fluid">
+<div class="card">
+  <div class="card-header">
+    <div>
+      <h3>Detalle Solicitud Arbitraje</h3>
+    </div>
+  </div>
+  <div class="card-body">
+    <form [formGroup]="solicitudForm" class="formulario-notificacion" S>
+      <div class="row">
+        <div class="form-group">
+          <label for="nroExpedienteArbitral">Nro. Expediente Arbitral</label>
+          <input type="text" formControlName="nroExpedienteArbitral" class="form-control" disabled>
+        </div>
+
+        <div class="form-group">
+          <label for="centroArbitraje">Centro de Arbitraje</label>
+          <input type="text" formControlName="centroArbitraje" class="form-control" disabled>
+        </div>
+
+        <div class="form-group">
+          <label for="tipoArbitraje">Tipo Arbitraje</label>
+          <input type="text" formControlName="tipoArbitraje" class="form-control" disabled>
+        </div>
+        <div class="form-group">
+          <label for="abogado">Abogado</label>
+          <input type="text" formControlName="abogado" class="form-control" disabled>
+        </div>
+
+        <div class="form-group">
+          <label for="procesoSeleccion">Proceso Selección</label>
+          <input type="text" formControlName="procesoSeleccion" class="form-control" disabled>
+        </div>
+
+      </div>
+      <div class="row">
+        <div class="form-group">
+          <label for="fechaSolicitud">Fecha Ingre Sosolicitud</label>
+          <input type="date" formControlName="fechaSolicitud" class="form-control" disabled>
+        </div>
+        <div class="form-group">
+          <label for="numeroConciliacion">Nro. Conciliación Extrajudicial</label>
+          <input type="text" formControlName="numeroConciliacion" class="form-control" disabled>
+        </div>
+        <div class="form-group">
+          <label for="contratista">Contratista</label>
+          <input type="text" formControlName="contratista" class="form-control" disabled>
+        </div>
+        <div class="form-group">
+          <label for="contingencia">Contingencia</label>
+          <input type="text" formControlName="contingencia" class="form-control" disabled>
+        </div>
+        <div class="form-group">
+          <label for="estado">Estado</label>
+          <input type="text" formControlName="estado" class="form-control" disabled>
+        </div>
+      </div>
+    </form>
+  </div>
+  <hr>
+  <div class="d-flex flex-row">
+    <button mat-raised-button color="" (click)="goBack()" style="margin-right: 5px; margin-left: 10px; margin-bottom: 10px;">
+      <mat-icon>arrow_back</mat-icon>Atrás</button>
+
+    <button mat-raised-button color="primary" [disabled]="condicionParaHabilitarBoton" (click)="crearEtapa()" style="margin-right: 5px; margin-left: 10px; margin-bottom: 10px;">
+      <mat-icon>add</mat-icon>Registrar Etapa</button>
+  </div>
+</div>
+<hr>
+
+<div class="contenedor">
+  <div class="container mt-3">
+    <div>
+
+      <div class="container-table-paginator-dist scroll-style-lps" style="overflow-x: auto; ">
+        <table mat-table [dataSource]="detallesSource" class="table_lps table_req_dot fadeIn">
+
+          <ng-container matColumnDef="tipoEtapa">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Etapa</th>
+            <td mat-cell *matCellDef="let element"> {{element.tipoEtapa}} </td>
+          </ng-container>
+
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef> Acciones </th>
+            <td mat-cell *matCellDef="let element">
+              <button mat-flat-button class="btn-edit-small mr-2" [disabled]="condicionParaHabilitarBoton" (click)="editarSerguimiento(element)"
+                matTooltip="Editar">
+                <mat-icon [inline]="true">edit</mat-icon>
+              </button>
+              <button mat-flat-button class="btn-edit-small mr-2" (click)="descargarPDF(element.nombreArchivo)"
+                matTooltip="Descargar Documento" [ngStyle]="{'background-color':'#007bff'}">
+                <mat-icon [inline]="true">cloud_download</mat-icon>
+              </button>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;" [class.selected]="row === selectedRow"
+            (click)="selectRow(row)"></tr>
+        </table>
+
+        <mat-paginator class="mat-elevation-z1" id="paginator_stores" [length]="totalRows" [pageSize]="30"
+          [showFirstLastButtons]="true"></mat-paginator>
+
+
+      </div>
+    </div>
+  </div>
+</div>
+</div>

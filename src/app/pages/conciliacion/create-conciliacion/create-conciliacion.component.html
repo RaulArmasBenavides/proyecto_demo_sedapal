@@ -1,0 +1,126 @@
+<app-nav titulo="Seguimiento PAS"></app-nav>
+<div class="container">
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h3>Registrar Solicitud Conciliación</h3>
+      </div>
+    </div>
+    <div class="card-body">
+
+        <div class="row">
+      
+        </div>
+
+        <form [formGroup]="conciliacionForm"  class="formulario-notificacion">
+          <div class="row">
+            <div class="form-group col-md-3">
+              <label for="registro">Registro</label>
+              <input type="text" formControlName="registro" class="form-control" id="registro" placeholder="Registro" [ngClass]="{'is-invalid': formSubmitted && (conciliacionForm.get('registro').invalid || !conciliacionForm.get('registro').value)}" (input)="validateInputRegistro($event)">
+            </div>
+            <div class="form-group col-md-3">
+              <label for="ano">Año</label>
+              <input type="text" formControlName="ano" class="form-control" id="ano" placeholder="Año" [ngClass]="{'is-invalid': formSubmitted && (conciliacionForm.get('ano').invalid || !conciliacionForm.get('ano').value)}" (input)="validateInputAno($event)">
+            </div>
+            <div class="form-group col-md-2">
+              <button type="button" class="btn btn-primary mt-4" (click)="BuscarConciliacion()">Buscar</button>
+            </div>
+          </div>
+          <div class="row">
+            <div class="form-group col-md-2">
+              <label>¿SEDAPAL es Demandante?</label>
+            </div>
+            <div class="form-group col-md-2">
+              <div class="form-check">
+                <input type="radio" formControlName="demandante" class="form-check-input" id="demandanteSi" value="1" [checked]="mostrarCamosCheckSI" (change)="verCamposSI()" [ngClass]="{'is-invalid': formSubmitted && (conciliacionForm.get('demandante').invalid || !conciliacionForm.get('demandante').value)}">
+                <label class="form-check-label" for="demandanteSi">Sí</label>
+              </div>
+            </div>
+            <div class="form-group col-md-2">
+              <div class="form-check">
+                <input type="radio" formControlName="demandante" class="form-check-input" id="demandanteNo" value="0" [checked]="mostrarCamosCheckNO" (change)="verCamposNO()" [ngClass]="{'is-invalid': formSubmitted && (conciliacionForm.get('demandante').invalid || !conciliacionForm.get('demandante').value)}">
+                <label class="form-check-label" for="demandanteNo">No</label>
+              </div>
+            </div>
+          </div>
+          
+          <hr>
+         
+          <div class="row">
+            <div class="form-group">
+              <label for="nroConciliacion">Número de Expediente de Conciliación</label>
+              <input type="text"  formControlName="nroConciliacion"   class="form-control" [ngClass]="{'is-invalid': formSubmitted && (conciliacionForm.get('nroConciliacion').invalid || !conciliacionForm.get('nroConciliacion').value)}" disabled>
+            </div>
+            <div class="form-group">
+              <label for="fechaIngreso">Fecha de Ingreso de Solicitud</label>
+              <input type="date"  formControlName="fechaIngreso" class="form-control" [ngClass]="{'is-invalid': formSubmitted && (conciliacionForm.get('fechaIngreso').invalid || !conciliacionForm.get('fechaIngreso').value)}" disabled>
+            </div>
+            <div class="form-group">
+              <label for="contratista">Contratista</label>
+              <input type="text" formControlName="contratista" class="form-control" [ngClass]="{'is-invalid': formSubmitted && (conciliacionForm.get('contratista').invalid || !conciliacionForm.get('contratista').value)}">
+            </div>
+            <div class="form-group">
+              <label for="invitado">Invitado</label>
+              <input type="text" formControlName="invitado" class="form-control" [ngClass]="{'is-invalid': formSubmitted && (conciliacionForm.get('invitado').invalid || !conciliacionForm.get('invitado').value)}">
+            </div>
+            <div class="form-group">
+              <label for="abogado">Abogado</label>
+              <input type="text" formControlName="abogado" class="form-control" [ngClass]="{'is-invalid': formSubmitted && (conciliacionForm.get('abogado').invalid || !conciliacionForm.get('abogado').value)}">
+            </div>
+
+            <div class="form-group" [hidden]="mostrarCampos">
+              <label for="arbitraje">Arbitraje</label>
+              <select formControlName="arbitraje" class="form-control"
+              [ngClass]="{'is-invalid': formSubmitted && (conciliacionForm.get('arbitraje').invalid || !conciliacionForm.get('arbitraje').value)}">
+                <option value="SI">SI</option>
+                <option value="NO">NO</option>
+                <!-- Agrega más opciones según sea necesario -->
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <div class="form-group">
+              <label for="solicitante">Solicitante</label>
+              <input type="text" formControlName="solicitante" class="form-control" [ngClass]="{'is-invalid': formSubmitted && (conciliacionForm.get('solicitante').invalid || !conciliacionForm.get('solicitante').value)}" disabled>
+            </div>
+            <div class="form-group">
+              <label for="contrato">Nro Contrato</label>
+              <input type="text" formControlName="contrato" class="form-control" [ngClass]="{'is-invalid': formSubmitted && (conciliacionForm.get('contrato').invalid || !conciliacionForm.get('contrato').value)}">
+            </div>
+            <div class="form-group">
+              <label for="monto">Importe</label>
+              <input type="text" formControlName="monto" class="form-control" [ngClass]="{'is-invalid': formSubmitted && (conciliacionForm.get('monto').invalid || !conciliacionForm.get('monto').value)}" (input)="validateInputMonto($event)">
+            </div>
+
+            <div class="form-group">
+              <label for="pretension">Pretensión</label>
+              <input type="text" formControlName="pretension" class="form-control" [ngClass]="{'is-invalid': formSubmitted && (conciliacionForm.get('pretension').invalid || !conciliacionForm.get('pretension').value)}">
+            </div>
+
+
+            <div class="form-group">
+              <label for="procesoSeleccion">Proceso de Selección</label>
+              <input type="text" formControlName="procesoSeleccion" class="form-control" [ngClass]="{'is-invalid': formSubmitted && (conciliacionForm.get('procesoSeleccion').invalid || !conciliacionForm.get('procesoSeleccion').value)}">
+            </div>
+
+
+            <div class="form-group" [hidden]="mostrarCampos">
+              <label for="estado">Estado de Conciliación</label>
+              <select formControlName="estado" class="form-control" [ngClass]="{'is-invalid': formSubmitted && (conciliacionForm.get('estado').invalid || !conciliacionForm.get('estado').value)}" required>
+                <option value="" disabled selected>-Seleccione-</option>
+                <option *ngFor="let option of listEstados" [value]="option.codigo">{{ option.descripcion }}</option>
+              </select>
+            </div>
+          </div>
+          <hr>
+          
+            <div>
+              <button type="button" class="btn btn-primary" (click)="goBack()" style="margin-right: 5px;">Atrás</button>
+              <button type="button" class="btn btn-success" (click)="onSubmit()" [ngStyle]="{'background-color':'#28a745', 'border': '#28a745'}">Confirmar Solicitud</button>
+            </div>
+      
+        </form>
+    </div>
+  </div>
+</div>

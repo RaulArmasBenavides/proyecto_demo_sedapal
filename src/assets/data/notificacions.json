@@ -1,0 +1,40 @@
+{
+    "data": [
+      {
+        "nro": 1,
+        "registro": "1144785",
+        "ano": 2023,
+        "remitente": "Mantenimiento Surquillo",
+        "fechaDeRecepcion": "2023-09-30",
+        "fechaDeNotificacion": "2023-09-30",
+        "ccseOrigen": "55582143",
+        "estado": "Recibido",
+        "monto": 1000,
+        "tipologiaDeInfraccion": "Aniego"
+      },
+      {
+        "nro": 2,
+        "registro": "1144786",
+        "ano": 2023,
+        "remitente": "Mantenimiento Surquillo",
+        "fechaDeRecepcion": "2023-09-30",
+        "fechaDeNotificacion": "2023-09-30",
+        "ccseOrigen": "55582143",
+        "estado": "Recibido",
+        "monto": 4000,
+        "tipologiaDeInfraccion": "Aniego"
+      },
+      {
+        "nro": 3,
+        "registro": "1144786",
+        "ano": 2023,
+        "remitente": "Mantenimiento La Perla",
+        "fechaDeRecepcion": "2023-09-30",
+        "fechaDeNotificacion": "2023-09-30",
+        "ccseOrigen": "55582143",
+        "estado": "Recibido",
+        "monto": 6000,
+        "tipologiaDeInfraccion": "Aniego"
+      }
+    ]
+  }

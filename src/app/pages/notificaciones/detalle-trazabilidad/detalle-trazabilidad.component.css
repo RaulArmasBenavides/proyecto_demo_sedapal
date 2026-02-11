@@ -1,0 +1,21 @@
+.contenedor{
+    margin-top: 5rem;
+}
+.step.active .icon-container {
+    border: 2px solid red; /* Agrega un borde rojo alrededor del icono cuando el paso está seleccionado */
+    padding: 5px; /* Puedes ajustar el espaciado según tus preferencias */
+    border-radius: 5px; /* Puedes agregar esquinas redondeadas si lo deseas */
+    cursor: none;
+  }
+
+  .small-input {
+    max-width: 150px; /* Puedes ajustar este valor según tus necesidades */
+}
+
+.container-table-paginator-dist {
+    margin-top: -120px; /* Puedes ajustar este valor según tus necesidades */
+}
+.disabled {
+    opacity: 0.5; /* Reducir la opacidad para simular deshabilitado */
+    cursor: not-allowed; /* Cambiar el cursor para indicar que no es interactivo */
+  }

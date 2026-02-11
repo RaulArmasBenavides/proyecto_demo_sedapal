@@ -1,0 +1,55 @@
+<div class="modal-dialog">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h5 class="modal-title" id="modalLabel">Registro Acta</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
+        (click)="cerrarModal()"></button>
+    </div>
+    <form [formGroup]="ActaForm">
+      <div class="modal-body">
+        <div class="mb-3">
+          <label for="nroActa" class="form-label">Nro Acta</label>
+          <input type="text" class="form-control" formControlName="nroActa" id="nroActa"
+            [ngClass]="{'is-invalid': formSubmitted && (ActaForm.get('nroActa').invalid || !ActaForm.get('nroActa').value)}"
+            (input)="validateInputNroActa($event)">
+        </div>
+        <div class="mb-3">
+          <label for="fechaActa" class="form-label">Fecha Acta</label>
+          <input type="date" class="form-control" formControlName="fechaActa" id="fechaActa"
+            [ngClass]="{'is-invalid': formSubmitted && (ActaForm.get('fechaActa').invalid || !ActaForm.get('fechaActa').value)}">
+        </div>
+        <div class="mb-3">
+          <label for="resultado" class="form-label">Resultado</label>
+          <select class="form-select" formControlName="resultado" id="resultado"
+            [ngClass]="{'is-invalid': formSubmitted && (ActaForm.get('resultado').invalid || !ActaForm.get('resultado').value)}">
+            <option *ngFor="let area of resultado" [value]="area.descripcion">
+              {{ area.descripcion }}
+            </option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label for="observaciones" class="form-label">Observaciones</label>
+          <textarea class="form-control" id="observaciones" formControlName="observaciones"
+            [ngClass]="{'is-invalid': formSubmitted && (ActaForm.get('observaciones').invalid || !ActaForm.get('observaciones').value)}"></textarea>
+        </div>
+
+        <div class="mb-3">
+          <label for="file" class="form-label">Adjuntar Documento</label>
+          <input type="file" class="form-control" formControlName="file" id="file" accept=".pdf"
+            (change)="onFileChange($event)">
+        </div>
+        <div *ngIf="data && data.elemento && data.elemento.nombreArchivo" class="col-12 mt-2">
+          <strong>Archivo seleccionado:</strong> {{ data.elemento.nombreArchivo }}
+        </div>
+
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" (click)="cerrarModal()"
+          style="margin-right: 5px;">Cerrar</button>
+        <button type="submit" class="btn btn-primary" (click)="onSubmitActa()">Registrar</button>
+      </div>
+    </form>
+
+  </div>
+
+</div>

@@ -1,0 +1,40 @@
+<div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalLabel">Registro Atención - Descargo</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+        <form [formGroup]="AtencionForm" (ngSubmit)="onSubmitAtencion()">
+          <div class="modal-body">
+          <div class="mb-3">
+            <label for="areaSelect" class="form-label">Área que atendió el documento</label>
+            <select class="form-select" formControlName="area" id="areaSelect">
+              <option *ngFor="let area of areas" [value]="area.id">
+                  {{ area.nombre }}
+              </option>
+          </select>
+          </div>
+          <div class="mb-3">
+            <label for="fecha" class="form-label">Fecha del documento de respuesta</label>
+            <input type="date" class="form-control" formControlName="fechaDocumento" id="fechaRecepcion">
+          </div>
+    
+          <div class="mb-3">
+            <label for="comentariosTextarea" class="form-label">Comentarios</label>
+            <textarea class="form-control" id="comentariosTextarea" 
+            formControlName="comentarios"></textarea>
+          </div>
+  
+          <div class="mb-3">
+            <button class="btn btn-secondary">Adjuntar Documento</button>
+          </div>
+  
+          </div>
+          <div class="modal-footer">
+            <button type="submit" class="btn btn-primary">Registrar</button>
+          </div>
+        </form>
+
+      </div>
+      
+    </div>

@@ -1,0 +1,34 @@
+{
+    "data": [
+      {
+        "id": 1,
+        "numeroExpediente": "1144785",
+        "solicitante": "Mantenimiento",
+        "fechaIngreso": "2023-09-30",
+        "contrato": "55582143",
+        "estado": "En Trámite",
+        "proceso": "Proceso",
+        "arbitraje": "No"
+      },
+      {
+        "id": 2,
+        "numeroExpediente": "574851",
+        "solicitante": "Mantenimiento",
+        "fechaIngreso": "2023-09-19",
+        "contrato": "5644568",
+        "estado": "En Trámite",
+        "proceso": "Proceso",
+        "arbitraje": "No"
+      },
+      {
+        "id": 3,
+        "numeroExpediente": "366524",
+        "solicitante": "Mantenimiento",
+        "fechaIngreso": "2023-09-19",
+        "contrato": "89745615",
+        "estado": "En Trámite",
+        "proceso": "Proceso",
+        "arbitraje": "Sí"
+      }
+    ]
+  }

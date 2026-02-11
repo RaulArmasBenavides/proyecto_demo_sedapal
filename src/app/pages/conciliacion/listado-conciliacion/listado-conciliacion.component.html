@@ -1,0 +1,111 @@
+<app-nav titulo="Seguimiento PAS"></app-nav>
+<div class="contenedor">
+  <div class="contenedor-filtros">
+    <div>
+      <button [disabled]="condicionParaHabilitarBoton" class="btn btn-primary mb-2" (click)="crearNotificiacion()"
+        [ngStyle]="{'background-color':'#007bff'}">Nueva Conciliación</button>
+    </div>
+    <form class="listado-filtros-form" [formGroup]="notifBusqueda">
+      <div class="filtros">
+        <div class="form-group">
+          <label>Número de Conciliación:</label>
+          <input type="text" formControlName="nroConciliacion" class="form-control">
+        </div>
+        <div class="form-group">
+          <label>Solicitante:</label>
+          <input type="text" formControlName="solicitante" class="form-control" (input)="validateInputSolicitante($event)">
+        </div>
+
+        <div class="form-group">
+          <label>Fecha de Ingreso Desde:</label>
+          <input type="date" formControlName="fechaIngresoDesde" class="form-control">
+        </div>
+
+        <div class="form-group">
+          <label>Fecha de Ingreso Hasta:</label>
+          <input type="date" formControlName="fechaIngresoHasta" class="form-control" >
+        </div>
+
+        <div class="form-group">
+          <label>Estado:</label>
+          <select formControlName="estado" class="form-control" required>
+            <option value="" disabled selected>-Seleccione-</option>
+            <option *ngFor="let option of listEstados" [value]="option.codigo">{{ option.descripcion }}</option>
+          </select>
+        </div>
+
+      </div>
+      <button mat-raised-button style="background-color: #0d6efd; color: white; margin-block-start: auto;" class="buscar-button"
+        (click)="filtrarConciliaciones()">
+        <mat-icon>search</mat-icon> Buscar
+      </button>
+    </form>
+    <br>
+    <div>
+      <button mat-raised-button color="accent" (click)="limpiarFiltros()" style="margin-right: 5px;"
+        [ngStyle]="{'background-color':'#f2b401'}">
+        <mat-icon>clear</mat-icon> Limpiar
+      </button>
+      <button mat-raised-button color="accent" (click)="Exportar()" [ngStyle]="{'background-color':'#28a745'}">
+        <mat-icon>table_view</mat-icon> Exportar
+      </button>
+    </div>
+  </div>
+
+  <div class="container-table-paginator-dist scroll-style-sspas">
+    <table mat-table [dataSource]="notificacionesSource" class="table_lps table_req_dot fadeIn">
+      <ng-container matColumnDef="nroConciliacion">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Nro Expe Conciliación</th>
+        <td mat-cell *matCellDef="let element"> {{element.nroConciliacion}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="solicitante">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Solicitante</th>
+        <td mat-cell *matCellDef="let element"> {{element.solicitante}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="fechaIngreso">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Fecha de Ingreso</th>
+        <td mat-cell *matCellDef="let element"> {{element.fechaIngreso}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="contrato">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>contrato</th>
+        <td mat-cell *matCellDef="let element"> {{element.contrato}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="estado">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Estado</th>
+        <td mat-cell *matCellDef="let element"> {{element.estado}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="proceso">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Proceso </th>
+        <td mat-cell *matCellDef="let element"> {{element.proceso}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="arbitraje">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Arbitraje </th>
+        <td mat-cell *matCellDef="let element"> {{element.arbitraje}} </td>
+      </ng-container>
+
+      <!-- Botón actualizar -->
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef> Acción </th>
+        <td mat-cell *matCellDef="let element">
+          <button mat-flat-button class="btn-edit-small mr-2" [ngStyle]="{'background-color':'#007bff'}"
+            (click)="verDetalleConciliacion(element.registro, element.ano)" matTooltip="Ver Seguimiento">
+            <mat-icon [inline]="true">swap_calls</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;" [class.selected]="row === selectedRow"
+        (click)="selectRow(row)"></tr>
+    </table>
+
+    <mat-paginator class="mat-elevation-z1" id="paginator_stores" [length]="totalRows" [pageSize]="30"
+      [showFirstLastButtons]="true"></mat-paginator>
+  </div>
+</div>

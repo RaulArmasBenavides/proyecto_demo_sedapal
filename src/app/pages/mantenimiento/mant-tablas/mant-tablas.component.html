@@ -1,0 +1,58 @@
+<app-nav titulo="Seguimiento PAS"></app-nav>
+<div class="contenedor">
+
+  <div class="card">
+    <div class="card-header">
+      Estado de PAS
+    </div>
+    <ul class="list-group list-group-flush" id="listBox">
+      <li class="list-group-item" *ngFor="let item of estadoDePAS; let i = index">
+        {{ item }}
+        <button [disabled]="condicionParaHabilitarBoton" class="btn btn-danger btn-sm float-end" (click)="removeItemEstadoPas(estadoDePAS,i)">Eliminar</button>
+      </li>
+    </ul>
+    <div class="card-body">
+      <input type="text" class="form-control mb-2" placeholder="Añadir nuevo estado de PAS" 
+      [(ngModel)]="newItem">
+      <button [disabled]="condicionParaHabilitarBoton" class="btn btn-primary" (click)="addItem(estadoDePAS,newItem)" style="margin-right: 5px;">Agregar</button>
+      <button [disabled]="condicionParaHabilitarBoton" class="btn btn-secondary" (click)="guardarCambios(estadoDePAS,'ESTADOS')" [ngStyle]="{'background-color':'#28a745', 'border': '#28a745'}">Guardar cambios</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      Plazos
+     </div>
+     <ul class="list-group list-group-flush" id="listBox">
+       <li class="list-group-item" *ngFor="let item of plazos; let i = index">
+         {{ item }}
+         <button [disabled]="condicionParaHabilitarBoton" class="btn btn-danger btn-sm float-end" (click)="removeItem(plazos,i)">Eliminar</button>
+       </li>
+     </ul>
+     <div class="card-body">
+       <input type="text" class="form-control mb-2" placeholder="Añadir nuevo plazo"  [(ngModel)]="newPlazo">
+       <button [disabled]="condicionParaHabilitarBoton" class="btn btn-primary" (click)="addItem(plazos,newPlazo)" style="margin-right: 5px;">Agregar</button>
+       <button [disabled]="condicionParaHabilitarBoton" class="btn btn-secondary" (click)="guardarCambios(plazos,'PLAZOS')" [ngStyle]="{'background-color':'#28a745', 'border': '#28a745'}">Guardar cambios</button>
+     </div>
+  </div>
+  
+  <div class="card">
+
+    <div class="card-header">
+      Tipología de la infracción
+    </div>
+    <ul class="list-group list-group-flush" id="listBox">
+      <li class="list-group-item" *ngFor="let item of tipologiaInfraccion; let i = index">
+        {{ item }}
+        <button [disabled]="condicionParaHabilitarBoton" class="btn btn-danger btn-sm float-end" (click)="removeItem(tipologiaInfraccion,i)">Eliminar</button>
+      </li>
+    </ul>
+    <div class="card-body">
+      <input type="text" class="form-control mb-2" placeholder="Añadir nueva Tipología" [(ngModel)]="newInfraccion">
+      <button [disabled]="condicionParaHabilitarBoton" class="btn btn-primary" (click)="addItem(tipologiaInfraccion,newInfraccion)" style="margin-right: 5px;">Agregar</button>
+      <button [disabled]="condicionParaHabilitarBoton" class="btn btn-secondary" (click)="guardarCambios(tipologiaInfraccion,'TIPOLOGIA')" [ngStyle]="{'background-color':'#28a745', 'border': '#28a745'}">Guardar cambios</button>
+    </div>
+    
+</div>
+
+</div>

@@ -1,0 +1,46 @@
+<div class="modal-dialog">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h5 class="modal-title" id="modalLabel">Registro Sesión</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
+        (click)="cerrarModal()"></button>
+    </div>
+    <form [formGroup]="sesionForm">
+      <div class="modal-body">
+        <div class="mb-3">
+          <label for="nroSesion" class="form-label">Nro Sesión</label>
+          <input type="text" class="form-control" formControlName="nroSesion" id="nroSesion"
+            [ngClass]="{'is-invalid': formSubmitted && (sesionForm.get('nroSesion').invalid || !sesionForm.get('nroSesion').value)}"
+            (input)="validateInputNroSesion($event)">
+        </div>
+        <div class="mb-3">
+          <label for="fechaSesion" class="form-label">Fecha Sesión</label>
+          <input type="date" class="form-control" formControlName="fechaSesion" id="fechaSesion"
+            [ngClass]="{'is-invalid': formSubmitted && (sesionForm.get('fechaSesion').invalid || !sesionForm.get('fechaSesion').value)}">
+        </div>
+        <div class="mb-3">
+          <label for="observaciones" class="form-label">Observaciones</label>
+          <textarea class="form-control" id="observaciones" formControlName="observaciones"
+            [ngClass]="{'is-invalid': formSubmitted && (sesionForm.get('observaciones').invalid || !sesionForm.get('observaciones').value)}"></textarea>
+        </div>
+
+        <div class="mb-3">
+          <label for="file" class="form-label">Adjuntar Documento</label>
+          <input type="file" class="form-control" formControlName="file" id="file" accept=".pdf"
+            (change)="onFileChange($event)">
+        </div>
+        <div *ngIf="data && data.elemento && data.elemento.nombreArchivo" class="col-12 mt-2">
+          <strong>Archivo seleccionado:</strong> {{ data.elemento.nombreArchivo }}
+        </div>
+
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" (click)="cerrarModal()"
+          style="margin-right: 5px;">Cerrar</button>
+        <button type="submit" class="btn btn-primary" (click)="onSubmitSesion()">Registrar</button>
+      </div>
+    </form>
+
+  </div>
+
+</div>

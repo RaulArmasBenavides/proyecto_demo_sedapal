@@ -1,0 +1,49 @@
+{
+    "data": [
+    {
+        "nro": 1,
+        "nroPAS": "PAS001",
+        "procedimiento": "Procedimiento 1",
+        "fechaPAS": "2023-01-10T00:00:00",
+        "fechaRecepcion": "2023-01-05T00:00:00",
+        "fechaVencimiento": "2023-01-20T00:00:00",
+        "estado": "Activo"
+    },
+    {
+        "nro": 2,
+        "nroPAS": "PAS002",
+        "procedimiento": "Procedimiento 2",
+        "fechaPAS": "2023-02-10T00:00:00",
+        "fechaRecepcion": "2023-02-05T00:00:00",
+        "fechaVencimiento": "2023-02-20T00:00:00",
+        "estado": "Inactivo"
+    },
+    {
+        "nro": 3,
+        "nroPAS": "PAS003",
+        "procedimiento": "Procedimiento 3",
+        "fechaPAS": "2023-03-10T00:00:00",
+        "fechaRecepcion": "2023-03-05T00:00:00",
+        "fechaVencimiento": "2023-03-20T00:00:00",
+        "estado": "Activo"
+    },
+    {
+        "nro": 4,
+        "nroPAS": "PAS004",
+        "procedimiento": "Procedimiento 4",
+        "fechaPAS": "2023-04-10T00:00:00",
+        "fechaRecepcion": "2023-04-05T00:00:00",
+        "fechaVencimiento": "2023-04-20T00:00:00",
+        "estado": "Pendiente"
+    },
+    {
+        "nro": 5,
+        "nroPAS": "PAS005",
+        "procedimiento": "Procedimiento 5",
+        "fechaPAS": "2023-05-10T00:00:00",
+        "fechaRecepcion": "2023-05-05T00:00:00",
+        "fechaVencimiento": "2023-05-20T00:00:00",
+        "estado": "Activo"
+    }
+]
+}

@@ -1,0 +1,145 @@
+<app-nav titulo="Seguimiento PAS"></app-nav>
+<div class="card">
+  <div class="card-header">
+
+  </div>
+  <div class="card-body">
+    <form [formGroup]="notificacionForm" class="formulario-notificacion" S>
+      <div class="row">
+        <div class="form-group">
+          <label for="numeroDeNotificacion">Número de Notificación</label>
+          <input type="text" formControlName="numeroDeNotificacion" class="form-control" disabled>
+        </div>
+
+        <div class="form-group">
+          <label for="ano">Año</label>
+          <input type="text" formControlName="ano" class="form-control" disabled>
+        </div>
+
+        <div class="form-group">
+          <label for="fechaDeRecepcion">Fecha de Recepción</label>
+          <input type="date" formControlName="fechaDeRecepcion" class="form-control" disabled>
+        </div>
+        <div class="form-group">
+          <label for="ccseOrigen">CCSS de Origen</label>
+          <input type="text" formControlName="ccseOrigen" class="form-control" disabled>
+        </div>
+        <div class="form-group">
+          <label for="monto">Monto</label>
+          <input type="text" formControlName="monto" class="form-control" disabled>
+        </div>
+
+      </div>
+      <div class="row">
+        <div class="form-group">
+          <label for="registro">Registro</label>
+          <input type="text" formControlName="registro" class="form-control" disabled>
+        </div>
+        <div class="form-group">
+          <label for="remitente">Remitente</label>
+          <input type="text" formControlName="remitente" class="form-control" disabled>
+        </div>
+        <div class="form-group">
+          <label for="fechaDeNotificacion">Fecha de Notificación</label>
+          <input type="date" formControlName="fechaDeNotificacion" class="form-control" disabled>
+        </div>
+        <div class="form-group">
+          <label for="tipologiaDeInfraccion">Tipología</label>
+          <input type="text" formControlName="tipologiaDeInfraccion" class="form-control" disabled>
+        </div>
+        <div class="form-group">
+          <label for="estado">Estado</label>
+          <input type="text" formControlName="estado" class="form-control" disabled>
+        </div>
+      </div>
+    </form>
+  </div>
+  <hr>
+  <div class="d-flex flex-row">
+    <button class="btn btn-primary mb-2" (click)="goBack()" style="margin-right: 5px; margin-left: 10px;"
+      [ngStyle]="{'background-color':'#28a745', 'border': '#28a745'}">Atrás</button>
+
+    <button [disabled]="condicionParaHabilitarBoton" class="btn btn-primary mb-2" (click)="crearSeguimiento()"
+      style="margin-right: 5px;">Nuevo Seguimiento</button>
+
+    <button class="btn btn-primary mb-2" (click)="verTrazabilidad(registro, ano)"
+      [ngStyle]="{'background-color':'#fd7e14', 'border': '#fd7e14'}">Ver Trazabilidad</button>
+  </div>
+</div>
+
+<hr>
+
+<div class="contenedor">
+  <div class="container mt-3">
+    <div>
+
+      <div class="container-table-paginator-dist scroll-style-lps" style="overflow-x: auto; ">
+        <table mat-table [dataSource]="detallesSource" class="table_lps table_req_dot fadeIn">
+
+          <ng-container matColumnDef="nroPas">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Nro Pas</th>
+            <td mat-cell *matCellDef="let element"> {{element.nroPas}} </td>
+          </ng-container>
+
+          <ng-container matColumnDef="procedimiento">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Procedimiento </th>
+            <td mat-cell *matCellDef="let element"> {{element.procedimiento}} </td>
+          </ng-container>
+
+          <ng-container matColumnDef="fechaPas">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Fecha PAS</th>
+            <td mat-cell *matCellDef="let element"> {{element.fechaPas}} </td>
+          </ng-container>
+
+          <ng-container matColumnDef="fechaRecepcion">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Fecha de Recepción</th>
+            <td mat-cell *matCellDef="let element"> {{element.fechaRecepcion}} </td>
+          </ng-container>
+
+          <ng-container matColumnDef="fechaVencimiento">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Fecha de Vencimiento</th>
+            <td mat-cell *matCellDef="let element"> {{element.fechaVencimiento}} </td>
+          </ng-container>
+
+          <ng-container matColumnDef="estado">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Estado</th>
+            <td mat-cell *matCellDef="let element"> {{element.estado}} </td>
+          </ng-container>
+
+
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef> Acción </th>
+            <td mat-cell *matCellDef="let element">
+              <button mat-flat-button class="btn-edit-small mr-2"
+                [disabled]="condicionParaHabilitarBoton || (condicionParaHabilitarBotonArea && element.codProcedimiento !== 'PLZ0')"
+                (click)="editarSerguimiento(element)" [ngStyle]="{'background-color':'#007bff'}" matTooltip="Editar">
+                <mat-icon [inline]="true">edit</mat-icon>
+              </button>
+
+              <button mat-flat-button class="btn-edit-small mr-2" [disabled]="condicionParaHabilitarBoton || (condicionParaHabilitarBotonArea && element.codProcedimiento !== 'PLZ0')"
+                [ngStyle]="{'background-color':'#fd7e14'}" (click)="crearDescargo(element.idSeguimiento)"
+                matTooltip="Crear Descargo">
+                <mat-icon [inline]="true">cloud_download</mat-icon>
+              </button>
+
+
+              <button mat-flat-button class="btn-edit-small mr-2" (click)="verDescargo(element.idSeguimiento)"
+                [ngStyle]="{'background-color':'#28a745'}" matTooltip="Ver Descargo">
+                <mat-icon [inline]="true">description</mat-icon>
+              </button>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;" [class.selected]="row === selectedRow"
+            (click)="selectRow(row)"></tr>
+        </table>
+
+        <mat-paginator class="mat-elevation-z1" id="paginator_stores" [length]="totalRows" [pageSize]="30"
+          [showFirstLastButtons]="true"></mat-paginator>
+
+
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,1 @@
+export type typeAlert = 'success' | 'warning' | 'message'| 'error';

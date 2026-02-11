@@ -1,0 +1,48 @@
+<nav class="navbar navbar-dark fixed-top" style="background-color: var(--bs-primary);">
+  <div class="container-fluid" *ngIf="(loginService.currentUserData | async) as userData">
+    <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" 
+            aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <a class="navbar-brand">{{ titulo }}</a>
+
+
+    <div style="margin-left: auto;">
+      <img src="assets/img/logo-sedapal-white.svg" width="138" style="margin-left: 20px; cursor: default; " alt="logo_cofide" >
+    </div>
+    <div class="componet-card" style="display: flex;">
+      <!--<app-navbar-card></app-navbar-card>-->
+      <h3 style="font-size: 15px; text-align: right; padding-right: 10px;">
+        {{ userData.nombUsuario }}
+        <br>
+        <span style="font-size: 12px;">Perfil: {{ userData.descPerfil }}</span>
+      </h3>
+      
+      <img src="assets/img/usuario.png" width="30" height="30" style="margin-right: 20px; cursor: default;" alt="usuario" unselectable="on">
+    
+    </div>
+    
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
+      <div class="offcanvas-header">
+        <h5 class="offcanvas-title" id="offcanvasNavbarLabel" style="color: var(--bs-primary);">MENÚ</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+      </div>
+      <div class="offcanvas-body">
+        <ul class="navbar-nav justify-content-start flex-grow-1 pe-3" style="color: black;">
+          <ng-container  >
+            <li class="nav-item" *ngFor="let menu of filteredMenus()">
+              <hr>
+              <a class="nav-link active" aria-current="page" [routerLink]="menu.url">{{ menu.nombre }}</a>
+            </li>
+          </ng-container>
+          <li class="nav-item">
+            <hr>
+            <a class="nav-link active" aria-current="page" (click)="cerrarSesion()" style="color: red; font-weight: bold;">
+              Cerrar sesión
+            </a>
+          </li>
+        </ul>        
+      </div>
+    </div>
+  </div>
+</nav>

@@ -1,0 +1,133 @@
+<app-nav titulo="Seguimiento PAS"></app-nav>
+<div class="container-fluid">
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h3>Registrar Solicitud Arbitraje</h3>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="row">
+
+      </div>
+      <form [formGroup]="solicitudForm" class="formulario-notificacion">
+        <div class="row">
+          <div class="form-group col-md-3">
+            <label for="registro">Registro</label>
+            <input type="text" formControlName="registro" class="form-control" id="registro" placeholder="Registro"
+              (input)="validateInputRegistro($event)" [ngClass]="{'is-invalid': formSubmitted && (solicitudForm.get('registro').invalid || !solicitudForm.get('registro').value)}">
+          </div>
+          <div class="form-group col-md-3">
+            <label for="anio">Año</label>
+            <input type="text" formControlName="anio" class="form-control" id="anio" placeholder="Año"
+              (input)="validateInputAno($event)" [ngClass]="{'is-invalid': formSubmitted && (solicitudForm.get('anio').invalid || !solicitudForm.get('anio').value)}">
+          </div>
+          <div class="form-group col-md-2">
+            <button mat-raised-button color="primary" type="click" (click)="BuscarNotificacion()"
+              style="margin-top: 30px;">
+              <mat-icon>search</mat-icon>Buscar</button>
+          </div>
+        </div>
+        <hr>
+
+        <div class="row">
+          <div class="form-group">
+            <label for="nroExpedienteArbitral">N° Expediente arbitral</label>
+            <input type="text" formControlName="nroExpedienteArbitral" class="form-control"
+              (input)="validateInput('nroExpedienteArbitral', $event)"
+              [ngClass]="{'is-invalid': formSubmitted && (solicitudForm.get('nroExpedienteArbitral').invalid || !solicitudForm.get('nroExpedienteArbitral').value)}"
+              disabled>
+          </div>
+          <div class="form-group">
+            <label for="centroArbitraje">Centro de Arbitraje</label>
+            <input type="text" formControlName="centroArbitraje" class="form-control"
+              (input)="validateInput('centroArbitraje', $event)"
+              [ngClass]="{'is-invalid': formSubmitted && (solicitudForm.get('centroArbitraje').invalid || !solicitudForm.get('centroArbitraje').value)}">
+          </div>
+          <!-- <div class="form-group">
+              <label for="contingencia">Contingencia</label>
+              <select formControlName="contingencia" class="form-control" required>
+                <option value="" disabled selected>-Seleccione-</option>
+                <option *ngFor="let option of listContingencia" [value]="option.codigo">{{ option.descripcion }}</option>
+              </select>
+            </div> -->
+          <div class="form-group">
+            <label for="contingencia">Contingencia</label>
+            <input type="text" formControlName="contingencia" class="form-control"
+              (input)="validateInput('contingencia', $event)"
+              [ngClass]="{'is-invalid': formSubmitted && (solicitudForm.get('contingencia').invalid || !solicitudForm.get('contingencia').value)}"
+              required>
+          </div>
+          <div class="form-group">
+            <label for="numeroContrato">Nro. Contrato</label>
+            <input type="text" formControlName="numeroContrato" class="form-control"
+              (input)="validateInput('numeroContrato', $event)"
+              [ngClass]="{'is-invalid': formSubmitted && (solicitudForm.get('numeroContrato').invalid || !solicitudForm.get('numeroContrato').value)}"
+              required>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="form-group">
+            <label for="fechaSolicitud">Fecha de Ingreso de Solicitud</label>
+            <input type="date" formControlName="fechaSolicitud" class="form-control"
+              [ngClass]="{'is-invalid': formSubmitted && (solicitudForm.get('fechaSolicitud').invalid || !solicitudForm.get('fechaSolicitud').value)}" disabled>
+          </div>
+          <div class="form-group">
+            <label for="numeroConciliacion">N° de Conciliación</label>
+            <input type="text" formControlName="numeroConciliacion" class="form-control"
+              (input)="validateInput('numeroConciliacion', $event)"
+              [ngClass]="{'is-invalid': formSubmitted && (solicitudForm.get('numeroConciliacion').invalid || !solicitudForm.get('numeroConciliacion').value)}">
+          </div>
+          <div class="form-group">
+            <label for="tipoArbitraje">Tipo Arbitraje</label>
+            <select formControlName="tipoArbitraje" class="form-control" (input)="validateInput('registro', $event)"
+              [ngClass]="{'is-invalid': formSubmitted && (solicitudForm.get('tipoArbitraje').invalid || !solicitudForm.get('tipoArbitraje').value)}"
+              required>
+              <option value="" disabled selected>-Seleccione-</option>
+              <option *ngFor="let option of listTipoArbitraje" [value]="option.codigo">{{ option.descripcion }}</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="procesoSeleccion">N° de Proceso de selección</label>
+            <input type="text" formControlName="procesoSeleccion" class="form-control"
+              (input)="validateInput('procesoSeleccion', $event)"
+              [ngClass]="{'is-invalid': formSubmitted && (solicitudForm.get('procesoSeleccion').invalid || !solicitudForm.get('procesoSeleccion').value)}">
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="form-group">
+            <label for="contrato">Nombre del contrato o Proyecto</label>
+            <input type="text" formControlName="contrato" class="form-control"
+              (input)="validateInput('contrato', $event)"
+              [ngClass]="{'is-invalid': formSubmitted && (solicitudForm.get('contrato').invalid || !solicitudForm.get('contrato').value)}">
+          </div>
+          <div class="form-group">
+            <label for="file" class="form-label">Adjuntar Documento</label>
+            <input type="file" class="form-control" formControlName="file" id="file" accept=".pdf"
+              (change)="onFileChange($event)">
+              
+              <label for="nombreArchivo">{{nombreArchivo}}</label>   
+          </div>
+          <div class="form-group">
+            <label for="estado">Estado</label>
+            <select formControlName="estado" class="form-control" [ngClass]="{'is-invalid': formSubmitted && (solicitudForm.get('estado').invalid || !solicitudForm.get('estado').value)}" required>
+              <option value="" disabled selected>-Seleccione-</option>
+              <option *ngFor="let option of listEstados" [value]="option.codigo">{{ option.descripcion }}</option>
+            </select>
+          </div>
+        </div>
+        <hr>
+
+        <div class="form-group col-sm-12 text-center">
+          <button mat-raised-button color="primary" type="button" (click)="onSubmit()" style="margin-right: 5px;">
+            <mat-icon>save</mat-icon>Registrar</button>
+          <button mat-raised-button type="button" (click)="goBack()" style="margin-right: 5px;">
+            <mat-icon>arrow_back</mat-icon>Atrás</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

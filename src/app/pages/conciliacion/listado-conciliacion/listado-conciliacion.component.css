@@ -1,0 +1,29 @@
+ 
+.mb-2 {
+    margin-bottom: .5rem; /* Adds a small margin below the 'Buscar' button */
+}
+
+.contenedor {
+    display: flex;
+    flex-direction: column;
+    height: 100vh; /* Esto hace que la altura del contenedor sea igual a la altura de la ventana */
+  }
+  
+  .listado-filtros-form {
+    display: flex;
+    
+  }
+  
+  .container-table-paginator-dist {
+    flex: 1; /* Esto hace que el contenedor de la tabla ocupe todo el espacio disponible */
+    overflow: auto; /* Si hay más contenido del que cabe en el contenedor, se agrega una barra de desplazamiento */
+  }
+  
+  .buscar-button {
+    margin-top: 10px; /* Ajusta el espacio entre las cajas de texto y el botón de buscar */
+  }
+  .container-table-paginator-dist {
+    margin-top: -50px; /* Puedes ajustar este valor según tus necesidades */
+}
+
+ 

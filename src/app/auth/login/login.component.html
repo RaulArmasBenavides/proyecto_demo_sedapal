@@ -1,0 +1,40 @@
+<div class="login-container row">
+  <div class="img-container col-md-5">
+    <div class="intro-portada" style="background-image: url('assets/img/sedapal.png');">
+      <!--<img id="img-portada intro-portada"   src="../../../assets/img/sedapal.png" alt="Imagen de portada">-->
+    <div class="container">
+      <img height="63" width="270" src="assets/img/logo-sedapal-white.svg" class="ng-star-inserted">
+      <p >Sistema de Seguimiento a los Procedimientos Administrativos Sancionadores - SSPAS</p>
+          </div>
+    </div>
+  </div>
+  <div class="main-content col-md-7">
+
+
+    <form [formGroup]="loginForm" class="formulario-login"   (ngSubmit)="login()">
+      <div class="form-header">
+        <img class="logo-sedapal" src="assets/img/portada2.png">
+        <h2>Iniciar Sesión</h2>
+        <p>Llena todos los campos para ingresar a nuestra plataforma SSPAS.</p>
+      </div>
+      <div class="form-floating mb-3">
+        <input formControlName="username" type="username" class="form-control" id="floatingInput" [placeholder]="isusernameFocused ? '' : 'Correo'"
+        (focus)="isusernameFocused = true"
+        (blur)="isusernameFocused = false">
+        <label for="floatingInput" [class.focused]="isusernameFocused">Usuario</label>
+      </div>
+      <div class="form-floating mb-3">
+        <input formControlName="password" type="password" class="form-control" id="floatingPassword" [placeholder]="isPasswordFocused ? '' : 'Contraseña'"
+        (focus)="isPasswordFocused = true"
+        (blur)="isPasswordFocused = false">
+        <label for="floatingPassword" [class.focused]="isPasswordFocused">Contraseña</label>
+      </div>
+      <button class="btn btn-primary" type="submit" (click)="login()"
+      control-id="ControlID-4" style="background-color: #428BCA!important; border-color: #428BCA!important;">Iniciar Sesión</button>
+      <p class="text-danger" *ngIf="loginError">{{ loginError }}</p>
+      <div class="alert alert-danger" *ngIf="loginForm.invalid && (loginForm.controls['username'].touched || loginForm.controls['password'].touched)">
+        Por favor, completa todos los campos antes de iniciar sesión.
+      </div>
+    </form>
+  </div>
+</div>

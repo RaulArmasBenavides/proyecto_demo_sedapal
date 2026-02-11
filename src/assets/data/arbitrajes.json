@@ -1,0 +1,28 @@
+{
+    "data": [
+      {
+        "id": 1,
+        "nroExpediente": "1144785",
+        "fechaIngreso": "2023-09-30",
+        "contingencia": "Centro 2",
+        "contrato": "55582143",
+        "estado": "Favorable"
+      },
+      {
+        "id": 2,
+        "nroExpediente": "574851",
+        "fechaIngreso": "2023-09-19",
+        "contrato": "5644568",
+        "estado": "Favorable",
+        "contingencia": "Centro 2"
+      },
+      {
+        "id": 3,
+        "nroExpediente": "366524",
+        "fechaIngreso": "2023-09-19",
+        "contrato": "89745615",
+        "estado": "Favorable",
+        "contingencia": "Centro 2"
+      }
+    ]
+  }

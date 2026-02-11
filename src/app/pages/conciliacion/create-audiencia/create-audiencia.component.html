@@ -1,0 +1,75 @@
+
+<app-nav titulo="Seguimiento PAS"></app-nav>
+<div class="container">
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h3>Registrar Audiencia</h3>
+      </div>
+    </div>
+    <div class="card-body">
+
+        <form [formGroup]="audienciaForm"  class="formulario-notificacion">
+          <div class="row">
+            <div class="form-group col-md-3">
+              <label for="tipoAudiencia">Tipo Audiencia</label>
+              <select formControlName="tipoAudiencia" class="form-control"
+                required>
+                <option value="" disabled selected>-Seleccione-</option>
+                <option *ngFor="let option of listAudiencia" [value]="option.codigo">{{ option.descripcion }}</option>
+              </select>
+            </div>
+            <div class="form-group col-md-3">
+              <label for="registro">Registro</label>
+              <input type="text" formControlName="registro" class="form-control" id="registro" placeholder="Registro">
+            </div>
+            <div class="form-group col-md-3">
+              <label for="anio">Año</label>
+              <input type="text" formControlName="anio" class="form-control" id="anio" placeholder="Año">
+            </div>
+            <div class="form-group col-md-2">
+              <button type="button" class="btn btn-primary mt-4" (click)="BuscarNotificacion()">Buscar</button>
+            </div>
+          </div>
+          <hr>
+        
+          <div class="row">
+            <div class="form-group">
+              <label for="nroInvitacion">Número de Invitación</label>
+              <input type="text"  formControlName="nroInvitacion"  
+               class="form-control" disabled>
+            </div>
+
+            <div class="form-group">
+              <label for="remitente">Remitente</label>
+              <input type="text" formControlName="remitente" class="form-control" disabled>
+            </div>
+          </div>
+          <div class="row">
+             
+            <div class="form-group">
+              <label for="numExpedienteNotificacion">Nro Expo Notificación</label>
+              <input type="text" formControlName="numExpedienteNotificacion" class="form-control" disabled>
+            </div>
+            <div class="form-group">
+              <label for="fechaNotificacion">Fecha de Notificación</label>
+              <input type="date"  formControlName="fechaNotificacion" class="form-control" disabled>
+            </div>
+   
+            <div class="form-group">
+              <label for="fechaAudiencia">Fecha de Audiencia</label>
+              <input type="date"  formControlName="fechaAudiencia" class="form-control">
+            </div>
+          </div>
+          <hr>
+          
+            <div>
+              <button type="button" class="btn btn-primary" (click)="goBack()" style="margin-right: 5px;">Atrás</button>
+              <button type="button" class="btn btn-success" (click)="onSubmit()" [ngStyle]="{'background-color':'#28a745', 'border': '#28a745'}">Confirmar Registro Audiencia</button>
+            </div>
+  
+        </form>
+    </div>
+  </div>
+</div>

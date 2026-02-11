@@ -1,0 +1,166 @@
+
+<app-nav titulo="Seguimiento PAS"></app-nav>
+<div class="contenedor">
+  <div class="contenedor-filtros">
+      <div>
+        <button mat-raised-button color="primary" [disabled]="condicionParaHabilitarBoton" (click)="crearArbitraje()">
+          <mat-icon>add</mat-icon>Registrar Solicitud
+        </button>
+      </div>
+      <br>
+      <form class="listado-filtros-form" [formGroup]="notifBusqueda">
+        <div class="filtros">
+          <!-- <mat-form-field class="example-full-width">
+            <mat-label>Nro. de Expediente Arbitral</mat-label>
+            <input matInput placeholder="Nro. de Expediente Arbitral" value="" formControlName="numExpedienteLaboral">
+          </mat-form-field>
+
+          <mat-form-field class="example-full-width">
+            <mat-label>Contratista</mat-label>
+            <input matInput placeholder="Contratista" value="" formControlName="contratista">
+          </mat-form-field> -->
+
+          <!-- <mat-form-field class="example-full-width">
+            <mat-label>Fecha Ingreso Desde</mat-label>
+            <input matInput [matDatepicker]="picker" formControlName="fechaSolicitudDesde"> -->
+            <!-- <mat-hint>MM/DD/YYYY</mat-hint> -->
+            <!-- <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+          </mat-form-field>
+          <mat-form-field class="example-full-width">
+            <mat-label>Fecha Ingreso Hasta</mat-label>
+            <input matInput [matDatepicker]="picker1" formControlName="fechaSolicitudHasta"> -->
+            <!-- <mat-hint>MM/DD/YYYY</mat-hint> -->
+            <!-- <mat-datepicker-toggle matIconSuffix [for]="picker1">
+              <mat-icon matDatepickerToggleIcon>add</mat-icon>
+            </mat-datepicker-toggle>
+            <mat-datepicker #picker1></mat-datepicker>
+          </mat-form-field> -->
+          <div class="mb-3">
+            <label class="form-control-label" for="numExpedienteLaboral"> Nro. Expediente Arbitral: </label>
+            <input type="text" formControlName="numExpedienteLaboral" class="form-control" placeholder="">
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="contratista"> Contratista: </label>
+            <input type="text" formControlName="contratista"  class="form-control" placeholder="">
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="fechaSolicitudDesde"> Fecha Ingreso Desde: </label>
+            <input type="date" formControlName="fechaSolicitudDesde" class="form-control" placeholder="">
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="fechaSolicitudHasta"> Fecha Ingreso Hasta: </label>
+            <input type="date" formControlName="fechaSolicitudHasta" class="form-control" placeholder="">
+          </div>
+          <div class="mb-3">
+            <label class="form-control-label" for="nroContrato"> Nro. contrato: </label>
+            <input type="text" formControlName="nroContrato" class="form-control" placeholder="">
+          </div>
+          <!-- <div class="mb-3">
+            <label class="form-control-label" for="tipoArbitraje"> Tipo arbitraje: </label>
+            <select class="form-control"
+            formControlName="tipoArbitraje" placeholder="Tipo de arbitraje">
+            <option value="">---Seleccione-  --</option>
+            <option *ngFor="let tipo of listTipoArbitraje" [value]="tipo.codigo">
+              {{ tipo.descripcion }}
+            </option>
+          </select>
+          </div> -->
+          <div class="mb-3">
+            <label class="form-control-label" for="estado"> Estado: </label>
+            <select formControlName="estado" class="form-control" required>
+              <option value="" disabled selected>-Seleccione-</option>
+              <option *ngFor="let option of listEstados" [value]="option.codigo">{{ option.descripcion }}</option>
+            </select>
+          </div>
+          <button mat-raised-button color="primary"  (click)="filtrarArbitrajes()" style="margin-right: 5px;">
+            <mat-icon>search</mat-icon> Buscar
+          </button>
+        </div>
+        <!-- <button mat-raised-button color="primary" (click)="filtrarArbitrajes()">
+          <mat-icon>search</mat-icon> Buscar
+        </button> -->
+      </form>
+      <br>
+      <div>
+        <button mat-raised-button color="accent" [ngStyle]="{'background-color':'orange'}" (click)="limpiarFiltros()" style="margin-right: 5px;">
+          <mat-icon>clear</mat-icon> Limpiar
+        </button>
+          <button mat-raised-button color="accent" [ngStyle]="{'background-color':'green'}" (click)="Exportar()" style="margin-right: 5px;">
+            <mat-icon>table_view</mat-icon> Exportar
+          </button>
+      </div>
+  </div>
+  <div class="container-table-paginator-dist scroll-style-sspas">
+    <table mat-table [dataSource]="ArbitrajeSource"  class="table_lps table_req_dot fadeIn" >
+      <!-- <ng-container matColumnDef="nro">
+         <th mat-header-cell *matHeaderCellDef mat-sort-header>Nro</th>
+         <td mat-cell *matCellDef="let element"> {{element.idArbitraje}} </td>
+       </ng-container> -->
+
+       <ng-container matColumnDef="numeroExpediente">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Nro. Expediente arbitral</th>
+        <td mat-cell *matCellDef="let element"> {{element.nroExpedienteArbitral}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="fechaIngreso">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Fecha de Ingreso</th>
+        <td mat-cell *matCellDef="let element"> {{element.fechaSolicitud}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="centroArbitraje">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Centro Arbitraje</th>
+        <td mat-cell *matCellDef="let element"> {{element.centroArbitraje}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="conciliacionExtrajudicial">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Nro. Conciliación Extrajudicial</th>
+        <td mat-cell *matCellDef="let element"> {{element.numeroConciliacion}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="proceso">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Proceso de Selección</th>
+        <td mat-cell *matCellDef="let element"> {{element.procesoSeleccion}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="contrato">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Nro. Contrato</th>
+        <td mat-cell *matCellDef="let element"> {{element.contrato}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="estado">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Estado</th>
+        <td mat-cell *matCellDef="let element"> {{element.estado}} </td>
+      </ng-container>
+
+      <!-- Botón actualizar -->
+      <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef> Acciones </th>
+      <td mat-cell *matCellDef="let element">
+        <!-- (click)="verDetalleArbitraje(element.numeroDeNotificacion, element.ano)" -->
+            <!-- <button mat-flat-button class="btn-edit-small mr-2"
+             matTooltip="Editar" style="margin-right: 5px;">
+              <mat-icon [inline]="true">edit</mat-icon>
+            </button> -->
+            <button  mat-flat-button class="btn-edit-small mr-2"
+            [ngStyle]="{'background-color':'red'}"
+            (click)="verDetalle(element.registro, element.anio, element.idArbitraje)" matTooltip="Ver detalle" style="margin-right: 5px;">
+            <mat-icon [inline]="true">folder_open</mat-icon>
+            </button>
+              </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;"
+            [class.selected]="row === selectedRow"
+            (click)="selectRow(row)"></tr>
+    </table>
+
+    <mat-paginator
+    class="mat-elevation-z1"
+    id="paginator_stores"
+    [length]="totalRows"
+    [pageSize]="30"
+    [showFirstLastButtons]="true"></mat-paginator>
+  </div>
+</div>

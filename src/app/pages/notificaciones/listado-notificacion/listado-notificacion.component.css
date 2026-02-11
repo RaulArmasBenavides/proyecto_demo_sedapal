@@ -1,0 +1,26 @@
+.d-flex {
+    display: flex;
+    flex-direction: row;
+    align-items: start; /* Align items at the start of the container */
+}
+
+.flex-grow-1 {
+    display: flex;
+    flex-direction: row;
+    flex-grow: 1; /* Allows the input container to take up the remaining space */
+}
+
+.mb-2 {
+    margin-bottom: .5rem; /* Adds a small margin below the 'Buscar' button */
+}
+
+/*.contenedor {
+    overflow-y: auto;
+    max-height: 500px; 
+  }*/
+
+  .container-table-paginator-dist {
+    margin-top: -50px; /* Puedes ajustar este valor según tus necesidades */
+}
+
+

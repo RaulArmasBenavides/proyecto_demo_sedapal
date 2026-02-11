@@ -1,0 +1,60 @@
+.formulario-notificacion {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  gap: 20px; /* Espacio entre los campos del formulario */
+}
+
+.formulario-notificacion .form-group {
+  flex: 1;
+  min-width: 120px; /* Ancho mínimo para cada campo del formulario */
+}
+
+.formulario-notificacion .form-group label {
+  display: flex;
+  margin-bottom: 5px;
+  color: #333; /* Color del texto para los labels */
+}
+
+.formulario-notificacion .form-control {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ccc; /* Borde de los campos de entrada */
+  border-radius: 4px; /* Bordes redondeados */
+}
+
+/* Estilos para los campos de tipo select */
+.formulario-notificacion select.form-control {
+  appearance: none; /* Remueve estilos por defecto en algunos navegadores */
+  background-color: #fff; /* Fondo blanco para los select */
+  cursor: pointer; /* Cursor en forma de mano para indicar que es un campo seleccionable */
+}
+
+/* Media query para manejar la vista en dispositivos más pequeños */
+@media (max-width: 768px) {
+  .formulario-notificacion {
+    flex-direction: column;
+  }
+}
+
+
+.card-header{
+  display: flex;
+  justify-content:space-between;
+}
+
+.card{
+  margin-top: 5rem;
+}
+
+.container {
+  overflow-y: auto;
+  max-height: 500px; /* Puedes ajustar esto según tus necesidades para controlar la altura máxima antes de que aparezca la barra de desplazamiento */
+}
+
+/* Estilos para resaltar en rojo los campos con clase is-invalid */
+.is-invalid {
+border-color: #dc3545; /* Color de borde en rojo */
+background-color: #f8d7da; /* Color de fondo en rojo claro */
+color: #721c24; /* Color de texto en rojo oscuro */
+}

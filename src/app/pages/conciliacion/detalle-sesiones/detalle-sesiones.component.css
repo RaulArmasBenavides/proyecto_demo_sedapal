@@ -1,0 +1,86 @@
+.formulario-conciliacion {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    gap: 20px;
+    /* Espacio entre los campos del formulario */
+  }
+  
+  .formulario-conciliacion .form-group {
+    flex: 1;
+    min-width: 120px;
+    /* Ancho mínimo para cada campo del formulario */
+  }
+  
+  .formulario-conciliacion .form-group label {
+    display: flex;
+    margin-bottom: 5px;
+    color: #333;
+    /* Color del texto para los labels */
+  }
+  
+  .formulario-conciliacion .form-control {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    /* Borde de los campos de entrada */
+    border-radius: 4px;
+    /* Bordes redondeados */
+  }
+  
+  /* Estilos para los campos de tipo select */
+  .formulario-conciliacion select.form-control {
+    appearance: none;
+    /* Remueve estilos por defecto en algunos navegadores */
+    background-color: #fff;
+    /* Fondo blanco para los select */
+    cursor: pointer;
+    /* Cursor en forma de mano para indicar que es un campo seleccionable */
+  }
+  
+  /* Media query para manejar la vista en dispositivos más pequeños */
+  @media (max-width: 768px) {
+    .formulario-conciliacion {
+      flex-direction: column;
+    }
+  }
+  
+  
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+  }
+  
+  .card {
+    margin-top: 5rem;
+  }
+  
+  
+  .mat-dialog-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  
+  .my-custom-dialog .mat-dialog-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .container-table-paginator-dist {
+    margin-top: -120px; /* Puedes ajustar este valor según tus necesidades */
+  }
+
+  .section-title {
+    font-size: 24px;
+    margin-bottom: 10px;
+    color: #333;
+  }
+  
+  .table-title {
+    font-size: 20px;
+    margin-bottom: 80px;
+    color: #333;
+  }
